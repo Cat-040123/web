@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="十粹图谱,中国国粹,书法,武术,中医,京剧,茶道,瓷器,汉服,围棋,剪纸,刺绣">
+    <meta name="description" content="华夏十粹图谱：用卡片与总览表对照书法、武术、中医、京剧、茶道、瓷器、汉服、围棋、剪纸、刺绣十种国粹的门类与代表形式，并支持按门类筛选。">
+    <title>十粹图谱 · 华夏十粹</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- ================= 顶部：品牌 + 导航栏 ================= -->
+<div class="site-header">
+    <div class="wrap header-inner clearfix">
+        <div class="brand">
+            <a href="../index.html">
+                <span class="seal">粹</span>
+                <span class="brand-name">华夏十粹</span>
+                <span class="brand-sub">十种国粹 · 千年底色</span>
+            </a>
+        </div>
+<ul class="nav">
+            <li><a href="../index.html">首页</a></li>
+            <li class="has-sub">
+                <a class="active" href="gallery.html">十大国粹</a>
+                <ul class="nav-sub">
+                    <li class="first"><a href="shufa.html">书法</a></li>
+                    <li><a href="wushu.html">武术</a></li>
+                    <li><a href="zhongyi.html">中医</a></li>
+                    <li><a href="jingju.html">京剧</a></li>
+                    <li><a href="chadao.html">茶道</a></li>
+                    <li><a href="ciqi.html">瓷器</a></li>
+                    <li><a href="hanfu.html">汉服</a></li>
+                    <li><a href="weiqi.html">围棋</a></li>
+                    <li><a href="jianzhi.html">剪纸</a></li>
+                    <li><a href="cixiu.html">刺绣</a></li>
+                </ul>
+            </li>
+            <li><a href="heritage.html">传承与体验</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="wrap main">
+
+    <!-- ================= 页头 ================= -->
+    <div class="page-head">
+        <h1>十粹图谱</h1>
+        <p>十项国粹、四个门类。点上面的按钮筛选，卡片会立刻重新排列。</p>
+    </div>
+
+    <!-- ================= 筛选区（配合 js/main.js） ================= -->
+    <div class="filter-bar clearfix">
+        <button class="filter-btn on" type="button" data-filter="all">全部（10）</button>
+        <button class="filter-btn" type="button" data-filter="shuyi">书弈（2）</button>
+        <button class="filter-btn" type="button" data-filter="wuyi">武医（2）</button>
+        <button class="filter-btn" type="button" data-filter="xifu">戏服（2）</button>
+        <button class="filter-btn" type="button" data-filter="qisu">器俗（4）</button>
+        <span class="filter-tip" id="filter-tip">当前显示 <strong>10</strong> 项国粹</span>
+    </div>
+
+    <!-- ================= 卡片区 ================= -->
+    <div class="cards clearfix">
+
+        <div class="card" id="shufa" data-cat="shuyi">
+            <div class="card-img"><a href="shufa.html"><img src="../images/shufa.jpg" alt="书法：宣纸、毛笔与砚台" title="书法"></a></div>
+            <div class="card-body">
+                <span class="card-no">壹</span>
+                <h3><a href="shufa.html">书法</a></h3>
+                <p>以毛笔书写汉字，篆、隶、楷、行、草五体各有章法。东晋王羲之《兰亭序》被誉为「天下第一行书」。2009 年，中国书法入选联合国教科文组织人类非物质文化遗产代表作名录。</p>
+                <span class="card-tag">书弈</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="wushu" data-cat="wuyi">
+            <div class="card-img"><a href="wushu.html"><img src="../images/wushu.jpg" alt="武术：水墨剪影的拳势" title="武术"></a></div>
+            <div class="card-body">
+                <span class="card-no">贰</span>
+                <h3><a href="wushu.html">武术</a></h3>
+                <p>拳种众多，太极、少林、咏春各成体系。讲究「内练一口气，外练筋骨皮」，既是攻防技击，也是强身养生的方法。2020 年，太极拳入选人类非物质文化遗产代表作名录。</p>
+                <span class="card-tag">武医</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="zhongyi" data-cat="wuyi">
+            <div class="card-img"><a href="zhongyi.html"><img src="../images/zhongyi.jpg" alt="中医：药柜、铜臼与药材" title="中医"></a></div>
+            <div class="card-body">
+                <span class="card-no">叁</span>
+                <h3><a href="zhongyi.html">中医</a></h3>
+                <p>以阴阳五行、脏腑经络为理论，望、闻、问、切四诊合参。《黄帝内经》奠定理论，《本草纲目》集药物之大成。2010 年，中医针灸入选人类非物质文化遗产代表作名录。</p>
+                <span class="card-tag">武医</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="jingju" data-cat="xifu">
+            <div class="card-img"><a href="jingju.html"><img src="../images/jingju.jpg" alt="京剧：红白脸谱与凤冠" title="京剧"></a></div>
+            <div class="card-body">
+                <span class="card-no">肆</span>
+                <h3><a href="jingju.html">京剧</a></h3>
+                <p>清乾隆年间徽班进京，融合汉调、昆曲、秦腔而成。分行当、讲程式，唱念做打俱全。2010 年入选人类非物质文化遗产代表作名录。<a href="jingju.html">看单页详解</a></p>
+                <span class="card-tag">戏服</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="chadao" data-cat="qisu">
+            <div class="card-img"><a href="chadao.html"><img src="../images/chadao.jpg" alt="茶道：紫砂壶与两只茶盏" title="茶道"></a></div>
+            <div class="card-body">
+                <span class="card-no">伍</span>
+                <h3><a href="chadao.html">茶道</a></h3>
+                <p>唐代陆羽著《茶经》，奠定煮茶之法；宋代盛行点茶，明清转为冲泡。茶叶按工艺分绿、白、黄、青、红、黑六类。2022 年，中国传统制茶技艺及其相关习俗入选人类非物质文化遗产代表作名录。</p>
+                <span class="card-tag">器俗</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="ciqi" data-cat="qisu">
+            <div class="card-img"><a href="ciqi.html"><img src="../images/ciqi.jpg" alt="瓷器：青花缠枝瓶" title="瓷器"></a></div>
+            <div class="card-body">
+                <span class="card-no">陆</span>
+                <h3><a href="ciqi.html">瓷器</a></h3>
+                <p>由陶到瓷，是火与土的技术跨越。宋代汝、官、哥、钧、定五大名窑各具釉色，元代景德镇烧出成熟青花。英文 china 兼指中国与瓷器。</p>
+                <span class="card-tag">器俗</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="hanfu" data-cat="xifu">
+            <div class="card-img"><a href="hanfu.html"><img src="../images/hanfu.jpg" alt="汉服：交领右衽的长衫" title="汉服"></a></div>
+            <div class="card-body">
+                <span class="card-no">柒</span>
+                <h3><a href="hanfu.html">汉服</a></h3>
+                <p>汉民族传统服饰的总称。基本特征是交领右衽、系带隐扣、宽袍大袖，形制有襦裙、深衣、袍衫等。衣冠之别，在古人眼里就是礼制的差别。</p>
+                <span class="card-tag">戏服</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="weiqi" data-cat="shuyi">
+            <div class="card-img"><a href="weiqi.html"><img src="../images/weiqi.jpg" alt="围棋：楸木棋盘与黑白子" title="围棋"></a></div>
+            <div class="card-body">
+                <span class="card-no">捌</span>
+                <h3><a href="weiqi.html">围棋</a></h3>
+                <p>古称「弈」，春秋战国已有记载。十九道棋盘、黑白两色棋子，变化之多数以亿亿计。古人以「琴棋书画」并称，棋即指围棋。</p>
+                <span class="card-tag">书弈</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="jianzhi" data-cat="qisu">
+            <div class="card-img"><a href="jianzhi.html"><img src="../images/jianzhi.jpg" alt="剪纸：红纸窗花" title="剪纸"></a></div>
+            <div class="card-body">
+                <span class="card-no">玖</span>
+                <h3><a href="jianzhi.html">剪纸</a></h3>
+                <p>以剪刀或刻刀在纸上镂空成形，窗花、门笺、灯花各有用途。北方粗犷、南方秀丽，题材多为花鸟、人物与吉语。2009 年入选人类非物质文化遗产代表作名录。</p>
+                <span class="card-tag">器俗</span>
+            </div>
+        </div>
+
+
+        <div class="card" id="cixiu" data-cat="qisu">
+            <div class="card-img"><a href="cixiu.html"><img src="../images/cixiu.jpg" alt="刺绣：织金云纹的针脚" title="刺绣"></a></div>
+            <div class="card-body">
+                <span class="card-no">拾</span>
+                <h3><a href="cixiu.html">刺绣</a></h3>
+                <p>以针代笔、以线代墨。苏绣平齐细密、湘绣以鬅毛针写虎狮、粤绣多用金线、蜀绣针法严谨，四大名绣各有面孔。2006 年，刺绣列入第一批国家级非物质文化遗产名录。</p>
+                <span class="card-tag">器俗</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= 总览表格 ================= -->
+    <div class="section">
+        <div class="section-head">
+            <h2>总览对照表</h2>
+            <p>把十项国粹放进同一张表里看，脉络更清楚</p>
+        </div>
+        <table class="table">
+            <caption>十大国粹 · 门类与代表形式</caption>
+            <tr>
+                <th>序号</th>
+                <th>国粹</th>
+                <th>门类</th>
+                <th>代表形式</th>
+                <th>关键词</th>
+            </tr>
+            <tr>
+                <td>壹</td>
+                <td><a href="shufa.html">书法</a></td>
+                <td>书弈</td>
+                <td>篆书、隶书、楷书、行书、草书</td>
+                <td>笔墨纸砚</td>
+            </tr>
+            <tr>
+                <td>贰</td>
+                <td><a href="wushu.html">武术</a></td>
+                <td>武医</td>
+                <td>太极拳、少林拳、咏春拳</td>
+                <td>内外兼修</td>
+            </tr>
+            <tr>
+                <td>叁</td>
+                <td><a href="zhongyi.html">中医</a></td>
+                <td>武医</td>
+                <td>四诊合参、针灸、方剂</td>
+                <td>辨证施治</td>
+            </tr>
+            <tr>
+                <td>肆</td>
+                <td><a href="jingju.html">京剧</a></td>
+                <td>戏服</td>
+                <td>生旦净丑、唱念做打、脸谱</td>
+                <td>一桌二椅</td>
+            </tr>
+            <tr>
+                <td>伍</td>
+                <td><a href="chadao.html">茶道</a></td>
+                <td>器俗</td>
+                <td>煮茶、点茶、工夫茶</td>
+                <td>一期一会</td>
+            </tr>
+            <tr>
+                <td>陆</td>
+                <td><a href="ciqi.html">瓷器</a></td>
+                <td>器俗</td>
+                <td>青瓷、白瓷、青花、釉里红</td>
+                <td>五大名窑</td>
+            </tr>
+            <tr>
+                <td>柒</td>
+                <td><a href="hanfu.html">汉服</a></td>
+                <td>戏服</td>
+                <td>襦裙、深衣、袍衫</td>
+                <td>交领右衽</td>
+            </tr>
+            <tr>
+                <td>捌</td>
+                <td><a href="weiqi.html">围棋</a></td>
+                <td>书弈</td>
+                <td>十九道棋盘、黑白棋子、棋谱</td>
+                <td>落子无悔</td>
+            </tr>
+            <tr>
+                <td>玖</td>
+                <td><a href="jianzhi.html">剪纸</a></td>
+                <td>器俗</td>
+                <td>窗花、门笺、灯花、喜花</td>
+                <td>镂空成花</td>
+            </tr>
+            <tr>
+                <td>拾</td>
+                <td><a href="cixiu.html">刺绣</a></td>
+                <td>器俗</td>
+                <td>苏绣、湘绣、粤绣、蜀绣</td>
+                <td>四大名绣</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ================= 延伸阅读 ================= -->
+    <div class="section">
+        <div class="section-head">
+            <h2>延伸阅读</h2>
+            <p>两页更细的内容</p>
+        </div>
+        <ul class="dot-list">
+            <li><strong><a href="jingju.html">京剧详解</a></strong>：行当分工、脸谱色彩、名段看点，一页看懂京剧的门道。</li>
+            <li><strong><a href="shufa.html">书法详解</a></strong>：五体演变、书体对照表、名帖与笔墨纸砚，一页看全书法的来路。</li>
+            <li><strong><a href="heritage.html">传承与体验</a></strong>：非遗名录时间线，以及一个可以真正交互的体验报名表单。</li>
+            <li><strong><a href="../index.html">回到首页</a></strong>：看十种国粹的整体介绍与精选图文。</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- ================= 页脚 ================= -->
+<div class="site-footer">
+    <div class="wrap clearfix">
+        <div class="foot-col">
+            <h4>华夏十粹</h4>
+            <p>一个介绍中国传统十大国粹的静态网站，用宣纸、墨色与朱砂，讲十种还在呼吸的文明。</p>
+        </div>
+        <div class="foot-col">
+            <h4>站内导航</h4>
+            <ul>
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="gallery.html">十粹图谱（十项总览）</a></li>
+                <li><a href="shufa.html">书法详解</a></li>
+                <li><a href="jingju.html">京剧详解</a></li>
+                <li><a href="heritage.html">传承与体验</a></li>
+            </ul>
+        </div>
+        <div class="foot-col last">
+            <h4>关于本站</h4>
+            <p>课程实践作品，页面内容用于传统文化科普，图片为水墨风格的概念插画，不作史料依据。</p>
+            <p>技术说明：HTML + CSS + 原生 JavaScript，未使用任何第三方框架。</p>
+        </div>
+        <div class="foot-bottom">
+            © 2026 华夏十粹 · 中国传统十大国粹主题网站 · 课程实践作品
+        </div>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

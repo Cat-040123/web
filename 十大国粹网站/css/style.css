@@ -1,0 +1,1212 @@
+/* ===========================================================
+   华夏十粹 —— 中国传统文化主题网站 主样式表
+   配色：宣纸米黄 + 墨黑 + 朱砂红
+   语法范围：仅使用课程已学的选择器、盒模型、浮动、定位、伪类伪元素
+   =========================================================== */
+
+/* ---------- 1. 全局初始化（清单第 19 条推荐） ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4ece0;
+    color: #2a2521;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 版心：1200px 居中，负责全站统一宽度 */
+.wrap {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+/* 清除浮动的通用写法（清单第 14 条） */
+.clearfix {
+    overflow: hidden;
+}
+
+a {
+    color: #8b5a2b;
+    text-decoration: none;
+}
+
+/* 超链接四个伪类，严格按 LVHA 顺序书写 */
+a:link {
+    color: #8b5a2b;
+}
+
+a:visited {
+    color: #7d6a58;
+}
+
+a:hover {
+    color: #9e2b25;
+    text-decoration: underline;
+}
+
+a:active {
+    color: #6d1a16;
+}
+
+img {
+    border: 0;
+    display: block;
+}
+
+/* ---------- 2. 顶部品牌区 + 导航栏 ---------- */
+.site-header {
+    background-color: #fbf7ee;
+    border-bottom: 1px solid #d9cbb2;
+}
+
+.header-inner {
+    padding: 18px 0 0;
+    /* 不能用 overflow:hidden 清浮动，否则下拉菜单会被裁掉，改用 ::after 清浮动 */
+    overflow: visible;
+}
+
+.header-inner::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.brand {
+    float: left;
+    padding-bottom: 16px;
+}
+
+.brand a {
+    display: block;
+}
+
+.seal {
+    float: left;
+    width: 46px;
+    height: 46px;
+    margin-right: 12px;
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 26px;
+    line-height: 46px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.brand-name {
+    display: block;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #2a2521;
+    line-height: 1.3;
+}
+
+.brand-sub {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8b6b3d;
+    line-height: 1.4;
+}
+
+.nav {
+    float: right;
+    list-style: none;
+    margin-top: 6px;
+}
+
+.nav li {
+    float: left;
+}
+
+.nav a {
+    display: block;
+    padding: 0 20px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 15px;
+    color: #3a3530;
+    border-left: 1px solid #e6dcc8;
+}
+
+.nav a:hover {
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    text-decoration: none;
+}
+
+/* 当前页高亮：直接在页面的 <a> 上写 class="active"
+   用朱砂红实底，和左侧的「粹」印、正文按钮同一个色，深灰底块在宣纸底上过重 */
+.nav a.active {
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    box-shadow: inset 0 -3px 0 #7d1f1b;
+}
+
+/* ---------- 2.1 导航下拉子菜单（纯 :hover 展开，不依赖脚本） ---------- */
+/* 结构：<li class="has-sub"><a>十大国粹</a><ul class="nav-sub">…</ul></li> */
+.nav li.has-sub {
+    position: relative;
+}
+
+/* 父项右侧的小三角，用 border 拼出来 */
+.nav li.has-sub > a::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 6px;
+    border-top: 5px solid #3a3530;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    vertical-align: middle;
+}
+
+.nav li.has-sub:hover > a {
+    background-color: #9e2b25;
+    color: #fbf7ee;
+}
+
+.nav .nav-sub {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 44px;
+    width: 168px;
+    list-style: none;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    box-shadow: 0 8px 18px rgba(42, 37, 33, .18);
+    /* 轮播是 position:relative，不抬高层级就会把展开的下拉盖住 */
+    z-index: 30;
+}
+
+/* 鼠标移到父项上就展开 */
+.nav li.has-sub:hover .nav-sub {
+    display: block;
+}
+
+.nav .nav-sub li {
+    float: none;
+    width: 100%;
+}
+
+.nav .nav-sub a {
+    height: 38px;
+    line-height: 38px;
+    padding: 0 16px;
+    font-size: 14px;
+    border-left: 0;
+    border-top: 1px solid #ece2cd;
+    color: #3a3530;
+}
+
+.nav .nav-sub li.first a {
+    border-top: 0;
+}
+
+.nav .nav-sub a:hover {
+    background-color: #f0e3cb;
+    color: #9e2b25;
+    text-decoration: none;
+}
+
+/* 下拉里的当前项：浅朱砂底 + 朱砂字，与顶部红块呼应，不再压成深灰 */
+.nav .nav-sub a.active {
+    background-color: #f0e3cb;
+    color: #9e2b25;
+    font-weight: 700;
+    /* 顶部那 3px 红内阴影只属于主导航的色块，下拉里去掉 */
+    box-shadow: none;
+}
+
+/* ---------- 3. 页面通用板块 ---------- */
+.main {
+    padding: 36px 0 20px;
+}
+
+.section {
+    margin-bottom: 46px;
+}
+
+.section-head {
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d9cbb2;
+}
+
+.section-head h2 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2a2521;
+}
+
+/* 伪元素：标题前的朱砂小方块 */
+.section-head h2::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    background-color: #9e2b25;
+    vertical-align: middle;
+}
+
+.section-head p {
+    font-size: 13px;
+    color: #8b6b3d;
+    letter-spacing: 1px;
+}
+
+/* ---------- 4. 首页大图横幅 ---------- */
+.hero {
+    position: relative;
+    margin-bottom: 46px;
+    border: 1px solid #d9cbb2;
+    background-color: #fbf7ee;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+}
+
+/* 子绝父相：文字条覆盖在图上（清单第 15 条） */
+.hero-text {
+    position: absolute;
+    left: 58px;
+    top: 90px;
+    width: 430px;
+    padding: 28px 30px;
+    background-color: #fbf7ee;
+    border-left: 5px solid #9e2b25;
+    box-shadow: 0 0 18px rgba(42, 37, 33, .18);
+    opacity: 0.94;
+}
+
+/* 轮播第 2、3 屏的标题用 h2 加 .hero-h2，样式与 h1 一致，保证整页只有一个 h1 */
+.hero-text h1,
+.hero-text .hero-h2 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 44px;
+    letter-spacing: 8px;
+    color: #2a2521;
+    line-height: 1.2;
+}
+
+.hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #9e2b25;
+    text-indent: 2px;
+}
+
+.hero-sub {
+    margin: 6px 0 14px;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #8b5a2b;
+}
+
+.hero-desc {
+    font-size: 14px;
+    color: #4a423a;
+    text-indent: 2em;
+}
+
+/* 朱砂按钮 */
+.btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 0 26px;
+    height: 40px;
+    line-height: 40px;
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    font-size: 14px;
+    letter-spacing: 2px;
+    border-radius: 2px;
+}
+
+.btn:link,
+.btn:visited {
+    color: #fbf7ee;
+}
+
+.btn:hover {
+    background-color: #2a2521;
+    color: #fbf7ee;
+    text-decoration: none;
+}
+
+/* ---------- 5. 图文两栏（浮动布局） ---------- */
+.two-col .col-text {
+    float: left;
+    width: 62%;
+    padding-right: 46px;
+}
+
+.two-col .col-media {
+    float: right;
+    width: 34%;
+}
+
+.col-media img {
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    border: 1px solid #d9cbb2;
+    background-color: #fbf7ee;
+}
+
+.col-media .caption {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #8b6b3d;
+    text-align: center;
+}
+
+.col-text h3 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.col-text p {
+    margin-bottom: 12px;
+    text-indent: 2em;
+    color: #4a423a;
+}
+
+/* 文首提要：首字放大由伪元素完成 */
+.lead-para {
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 17px;
+    color: #3a3530;
+    padding: 14px 18px;
+    background-color: #fbf7ee;
+    border-left: 3px solid #c9a76a;
+}
+
+/* ---------- 6. 卡片布局（浮动横排，清单第 14 条） ---------- */
+.cards {
+    overflow: hidden;
+}
+
+.card {
+    float: left;
+    width: 18.4%;
+    margin: 0 0.8% 24px;
+    background-color: #fbf7ee;
+    border: 1px solid #ddd0b8;
+    box-shadow: 0 1px 3px rgba(42, 37, 33, .08);
+    transition: all .3s ease;
+}
+
+.card:hover {
+    border-color: #9e2b25;
+    box-shadow: 0 6px 16px rgba(42, 37, 33, .22);
+    background-color: #fffdf7;
+}
+
+.card-link {
+    display: block;
+}
+
+.card-img {
+    overflow: hidden;
+    border-bottom: 1px solid #ece2cd;
+}
+
+.card-img img {
+    width: 100%;
+    height: auto;
+    opacity: 0.96;
+    transition: opacity .3s ease;
+}
+
+.card:hover .card-img img {
+    opacity: 0.82;
+}
+
+.card-body {
+    padding: 12px 12px 14px;
+}
+
+.card-no {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    margin-bottom: 6px;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 13px;
+    text-align: center;
+    color: #fbf7ee;
+    background-color: #9e2b25;
+}
+
+.card-body h3 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: #2a2521;
+    transition: color .3s ease;
+}
+
+/* 图谱页的卡片标题是链接，保持墨色，悬停转朱砂 */
+.card-body h3 a {
+    color: #2a2521;
+}
+
+.card-body h3 a:hover {
+    color: #9e2b25;
+    text-decoration: none;
+}
+
+.card:hover .card-body h3 {
+    color: #9e2b25;
+}
+
+.card-body p {
+    font-size: 12px;
+    color: #6b6258;
+    line-height: 1.7;
+}
+
+.card-tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 0 8px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 11px;
+    color: #8b6b3d;
+    border: 1px solid #d9cbb2;
+}
+
+/* ---------- 7. 三栏精选（图文并排） ---------- */
+.feature-list {
+    overflow: hidden;
+}
+
+.feature {
+    float: left;
+    width: 32%;
+    margin: 0 2% 20px 0;
+    background-color: #fbf7ee;
+    border: 1px solid #ddd0b8;
+    border-top: 3px solid #c9a76a;
+}
+
+.feature.last {
+    margin-right: 0;
+}
+
+/* 每排第三张不收右外边距：32%×3 + 2%×2 正好 100%，多留一格就会挤出换行 */
+.feature:nth-child(3n) {
+    margin-right: 0;
+}
+
+/* 第二排第一张：浮动会被上一排较高的一张挂住，clear 后另起一行 */
+.feature.newline {
+    clear: left;
+}
+
+.feature:hover {
+    border-top-color: #9e2b25;
+    box-shadow: 0 4px 14px rgba(42, 37, 33, .16);
+}
+
+.feature img {
+    width: 100%;
+    height: auto;
+}
+
+.feature-text {
+    padding: 14px 16px 18px;
+}
+
+.feature-text h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.feature-text p {
+    font-size: 12px;
+    color: #6b6258;
+}
+
+/* 图片链接 hover 变化 */
+.img-link:hover img {
+    opacity: 0.85;
+}
+
+/* ---------- 8. 引语长条 ---------- */
+.quote {
+    padding: 26px 40px;
+    margin-bottom: 46px;
+    background-color: #2a2521;
+    color: #e8ddc8;
+    border-left: 6px solid #9e2b25;
+}
+
+.quote p {
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+    line-height: 1.9;
+}
+
+.quote .from {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c9a76a;
+    text-align: right;
+}
+
+/* ---------- 9. 子页页头 ---------- */
+.page-head {
+    padding: 30px 34px;
+    margin-bottom: 38px;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    border-left: 6px solid #9e2b25;
+}
+
+.page-head h1 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+}
+
+.page-head p {
+    font-size: 13px;
+    color: #6b6258;
+}
+
+/* ---------- 10. 筛选按钮（配合 JS 使用） ---------- */
+.filter-bar {
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    background-color: #fbf7ee;
+    border: 1px dashed #d9cbb2;
+}
+
+.filter-btn {
+    margin-right: 8px;
+    padding: 0 16px;
+    height: 32px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #4a423a;
+    background-color: #f4ece0;
+    border: 1px solid #d9cbb2;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    color: #9e2b25;
+    border-color: #9e2b25;
+}
+
+.filter-btn.on {
+    color: #fbf7ee;
+    background-color: #9e2b25;
+    border-color: #9e2b25;
+}
+
+.filter-tip {
+    font-size: 12px;
+    color: #8b6b3d;
+    letter-spacing: 1px;
+}
+
+/* 被 JS 隐藏的卡片 */
+.card.hide {
+    display: none;
+}
+
+/* ---------- 11. 表格 ---------- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fbf7ee;
+    font-size: 13px;
+}
+
+.table caption {
+    padding: 10px 0;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 15px;
+    color: #8b5a2b;
+    letter-spacing: 2px;
+}
+
+.table th {
+    padding: 12px 10px;
+    background-color: #2a2521;
+    color: #f4ece0;
+    font-weight: 400;
+    letter-spacing: 1px;
+    border: 1px solid #2a2521;
+}
+
+.table td {
+    padding: 10px;
+    border: 1px solid #e2d6c0;
+    color: #4a423a;
+    vertical-align: middle;
+}
+
+.table tr:nth-child(2n) td {
+    background-color: #f7f0e2;
+}
+
+.table tr:hover td {
+    background-color: #f0e3cb;
+}
+
+/* ---------- 12. 脸谱色卡（子页交互区） ---------- */
+.palette {
+    overflow: hidden;
+}
+
+.swatch {
+    float: left;
+    width: 23%;
+    margin-right: 2.6%;
+    padding: 16px 10px;
+    text-align: center;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    cursor: pointer;
+}
+
+.swatch.last {
+    margin-right: 0;
+}
+
+.swatch:hover {
+    border-color: #9e2b25;
+}
+
+.swatch.on {
+    border-color: #2a2521;
+    background-color: #fffdf7;
+    box-shadow: 0 4px 12px rgba(42, 37, 33, .16);
+}
+
+/* 色卡内三块 span：第一块是色相圆点，后两块是名称与说明，不能一起套圆点样式 */
+.swatch span {
+    display: block;
+}
+
+.swatch span:first-child {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(42, 37, 33, .25);
+}
+
+.swatch-name {
+    margin-bottom: 4px;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.swatch-desc {
+    font-size: 12px;
+    color: #6b6258;
+}
+
+.swatch-1 span:first-child {
+    background-color: #b3382f;
+}
+
+.swatch-2 span:first-child {
+    background-color: #2a2521;
+}
+
+.swatch-3 span:first-child {
+    background-color: #f7f3e8;
+}
+
+.swatch-4 span:first-child {
+    background-color: #c9a76a;
+}
+
+.palette-result {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background-color: #fbf7ee;
+    border-left: 4px solid #c9a76a;
+    font-size: 14px;
+    color: #4a423a;
+    min-height: 64px;
+}
+
+/* ---------- 13. 词条列表 ---------- */
+/* dt / dd 成对排成两栏：dt 定宽在左，dd 占满右边剩余宽度，
+   一行只放一对，避免浮动元素重叠导致文字逐行右移 */
+.tips dl {
+    overflow: hidden;
+    padding: 6px 20px 18px;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+}
+
+.tips dt {
+    float: left;
+    clear: left;
+    width: 92px;
+    margin: 10px 0;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #9e2b25;
+}
+
+.tips dd {
+    margin: 10px 0 10px 92px;
+    font-size: 13px;
+    color: #4a423a;
+}
+
+/* 名段列表 */
+.dot-list {
+    list-style: none;
+}
+
+.dot-list li {
+    padding: 9px 0 9px 18px;
+    border-bottom: 1px dotted #ddd0b8;
+    font-size: 14px;
+    color: #4a423a;
+}
+
+/* 伪元素做朱砂圆点 */
+.dot-list li::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+    background-color: #9e2b25;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+.dot-list li:hover {
+    background-color: #f7f0e2;
+    color: #9e2b25;
+}
+
+/* 伪元素做引文前后的书名号样式装饰 */
+.dot-list li strong {
+    color: #2a2521;
+}
+
+/* ---------- 14. 时间线 ---------- */
+.timeline {
+    list-style: none;
+    padding: 6px 0 0 8px;
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 20px 26px;
+    border-left: 1px solid #d9cbb2;
+    font-size: 13px;
+    color: #4a423a;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background-color: #9e2b25;
+    border-radius: 50%;
+}
+
+.timeline .year {
+    display: block;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #2a2521;
+}
+
+.timeline li:hover .year {
+    color: #9e2b25;
+}
+
+/* ---------- 15. 表单 ---------- */
+.form-box {
+    padding: 24px 26px 28px;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+}
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.form-table th {
+    width: 110px;
+    padding: 12px 10px 12px 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: #4a423a;
+    text-align: right;
+    vertical-align: top;
+}
+
+.form-table td {
+    padding: 10px 0;
+    vertical-align: top;
+}
+
+.form-table input.text {
+    width: 300px;
+    height: 34px;
+    padding: 0 10px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    color: #2a2521;
+    background-color: #fffdf7;
+    border: 1px solid #d9cbb2;
+    border-radius: 2px;
+}
+
+.form-table input.text:focus {
+    outline: 2px solid #c9a76a;
+    border-color: #9e2b25;
+}
+
+.form-table select {
+    width: 200px;
+    height: 34px;
+    padding: 0 6px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    color: #2a2521;
+    background-color: #fffdf7;
+    border: 1px solid #d9cbb2;
+}
+
+.form-table textarea {
+    width: 460px;
+    height: 92px;
+    padding: 8px 10px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    color: #2a2521;
+    background-color: #fffdf7;
+    border: 1px solid #d9cbb2;
+}
+
+.form-table label {
+    margin-right: 16px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.form-table label:hover {
+    color: #9e2b25;
+}
+
+.form-table input.radio,
+.form-table input.check {
+    margin-right: 5px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.form-tip {
+    font-size: 12px;
+    color: #8b6b3d;
+}
+
+.btn-submit,
+.btn-reset {
+    height: 36px;
+    padding: 0 26px;
+    margin-right: 10px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.btn-submit {
+    color: #fbf7ee;
+    background-color: #9e2b25;
+    border: 1px solid #9e2b25;
+}
+
+.btn-submit:hover {
+    background-color: #2a2521;
+    border-color: #2a2521;
+}
+
+.btn-reset {
+    color: #4a423a;
+    background-color: #f4ece0;
+    border: 1px solid #d9cbb2;
+}
+
+.btn-reset:hover {
+    color: #9e2b25;
+    border-color: #9e2b25;
+}
+
+/* JS 填写后的结果提示框 */
+.form-result {
+    margin-top: 16px;
+    padding: 12px 16px;
+    font-size: 13px;
+    border: 1px solid #d9cbb2;
+    background-color: #f7f0e2;
+    display: none;
+}
+
+.form-result.show {
+    display: block;
+}
+
+.form-result.error {
+    border-color: #9e2b25;
+    background-color: #fbe9e7;
+    color: #8c1d18;
+}
+
+.form-result.ok {
+    border-color: #6f8b52;
+    background-color: #eef2e4;
+    color: #4b5f36;
+}
+
+/* ---------- 16. 页脚 ---------- */
+.site-footer {
+    margin-top: 50px;
+    padding: 34px 0 18px;
+    background-color: #2a2521;
+    color: #c9c0b2;
+}
+
+.foot-col {
+    float: left;
+    width: 32%;
+    margin-right: 2%;
+}
+
+.foot-col.last {
+    margin-right: 0;
+}
+
+.foot-col h4 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #e8ddc8;
+    margin-bottom: 10px;
+}
+
+.foot-col p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #a89e91;
+}
+
+.foot-col ul {
+    list-style: none;
+}
+
+.foot-col li {
+    margin-bottom: 4px;
+}
+
+.foot-col a {
+    font-size: 12px;
+    color: #c9a76a;
+}
+
+.site-footer a:link {
+    color: #c9a76a;
+}
+
+.site-footer a:visited {
+    color: #b09a72;
+}
+
+.foot-col a:hover {
+    color: #f4ece0;
+    text-decoration: underline;
+}
+
+.foot-bottom {
+    clear: both;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid #4a423a;
+    font-size: 12px;
+    color: #8b8378;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* ---------- 17. 首页轮播 ---------- */
+/* 轮播样式：四个页面共用同一套类名。
+   结构写在页面 HTML 里：.slider 内放若干屏 .slide，外加 .slider-arrow 左右按钮与 .slider-dots 圆点。 */
+.slider {
+    position: relative;
+    height: 470px;
+    margin-bottom: 46px;
+    border: 1px solid #d9cbb2;
+    background-color: #2a2521;
+    overflow: hidden;
+}
+
+/* 每一屏用背景图铺满，改图只换 inline 的 background-image */
+.slider .slide {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.slider .slide.active {
+    display: block;
+}
+
+/* 左右切换按钮 */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    margin-top: -24px;
+    width: 44px;
+    height: 48px;
+    line-height: 46px;
+    text-align: center;
+    font-family: "SimSun", serif;
+    font-size: 24px;
+    color: #f4ece0;
+    background-color: rgba(42, 37, 33, .42);
+    border: 1px solid rgba(244, 236, 224, .55);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.slider-arrow:hover {
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    border-color: #9e2b25;
+}
+
+.slider-arrow.prev {
+    left: 16px;
+}
+
+.slider-arrow.next {
+    right: 16px;
+}
+
+/* 底部圆点 */
+.slider-dots {
+    position: absolute;
+    left: 0;
+    bottom: 14px;
+    width: 100%;
+    text-align: center;
+}
+
+.slider-dots span {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin: 0 5px;
+    background-color: #f4ece0;
+    border: 1px solid #9e2b25;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.slider-dots span.on {
+    background-color: #9e2b25;
+}
+
+/* ---------- 18. 条目页共用：占位空页 ---------- */
+
+/* 占位空页：还没写完的条目先用这一块站住位置 */
+.empty {
+    margin: 10px 0 30px;
+    padding: 50px 30px 44px;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    border-top: 4px solid #9e2b25;
+    text-align: center;
+}
+
+.empty-seal {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 46px;
+    line-height: 1.2;
+    color: #9e2b25;
+    letter-spacing: 6px;
+}
+
+.empty h2 {
+    margin-bottom: 14px;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #2a2521;
+}
+
+.empty p {
+    width: 620px;
+    max-width: 100%;
+    margin: 0 auto 12px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #6b6055;
+}
+
+.empty .btn {
+    margin-top: 10px;
+}
+
+/* ---------- 19. 只做 PC 版心 ---------- */
+/* 版心固定 1180px，区块宽度用百分比相对版心伸缩；
+   按课程要求不做媒体查询，也不做手机适配。 */

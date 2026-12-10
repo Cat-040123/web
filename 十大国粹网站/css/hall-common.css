@@ -1,0 +1,418 @@
+@charset "utf-8";
+/* =============================================================
+   十大国粹数字展厅 · 公共样式（只用已学知识版）
+   1. 基础重置与版心
+   2. 导航栏（fixed 固定顶栏，浅色 / 深色两套）
+   3. 通用板块、标题、装饰线
+   4. 页脚、返回顶部、图片灯箱
+   5. 叙述文字 / 引语 / 年表 / 要点清单
+
+   约定：
+   · 版心固定 1180px，不做媒体查询（只按 PC 版心排版）
+   · 列布局 = 百分比宽度 + float:left，父级 overflow:hidden 清浮动
+   · 不用 CSS 变量、不用渐变、不用 grid、不用关键帧动画
+   ============================================================= */
+
+/* ---------- 1. 基础重置与版心 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: none;
+}
+
+/* 文字图片都可以点开看大图：鼠标变成小手 */
+img[onclick] {
+    cursor: pointer;
+}
+
+body {
+    /* 导航改成 fixed 固定顶栏，正文要空出它的高度，否则会被盖住 */
+    padding-top: 59px;
+    font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    color: #241f19;
+    line-height: 1.9;
+    background: #f4efe2 url("../images/hall/paper-beige-lite.jpg") center top / cover no-repeat fixed;
+}
+
+.wrap {
+    width: 1180px;
+    margin: 0 auto;
+}
+
+/* ---------- 2. 导航栏 ---------- */
+.nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 300;
+    width: 100%;
+    height: 58px;
+    background: #f7f2e6;
+    border-bottom: 1px solid rgba(120, 100, 70, 0.14);
+}
+
+.nav-inner {
+    width: 1180px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.nav-logo {
+    float: left;
+    padding: 13px 0;
+    line-height: 32px;
+    font-size: 17px;
+    letter-spacing: 4px;
+    color: #3b332a;
+}
+
+.nav-logo span {
+    color: #b7362f;
+}
+
+.nav-menu {
+    float: right;
+    /* 本身是浮动元素，成为 BFC 后自动包住内部浮动的 li */
+    overflow: hidden;
+}
+
+.nav-menu li {
+    float: left;
+    margin-left: 2px;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 12px 11px;
+    line-height: 34px;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: #3f372e;
+    transition: color 0.25s, background 0.25s;
+}
+
+.nav-menu a:hover {
+    color: #b7362f;
+}
+
+.nav-menu a.active {
+    background: #b7362f;
+    color: #fff;
+}
+
+/* 深色导航（围棋页） */
+.nav--dark {
+    background: #15120f;
+    border-bottom: none;
+}
+
+.nav--dark .nav-logo,
+.nav--dark .nav-menu a {
+    color: #f0e7d6;
+}
+
+.nav--dark .nav-menu a:hover {
+    color: #d8b477;
+}
+
+.nav--dark .nav-menu a.active {
+    background: #8f2620;
+    color: #fff;
+    box-shadow: inset 0 -2px 0 #cbb185;
+}
+
+/* ---------- 3. 通用板块与标题 ---------- */
+.section {
+    padding: 56px 0;
+}
+
+.sec-head {
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.sec-title {
+    position: relative;
+    float: left;
+    padding-left: 26px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #2a231b;
+}
+
+/* 标题前的小菱形（金线描边 + 内点） */
+.sec-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid #b08d57;
+    transform: rotate(45deg);
+}
+
+.sec-title::after {
+    content: "";
+    position: absolute;
+    left: 4.5px;
+    top: 16.5px;
+    width: 3px;
+    height: 3px;
+    background: #b08d57;
+    border-radius: 50%;
+}
+
+/* 标题右侧的虚点装饰线：小圆点做成 74×8 的透明图片，横向平铺 */
+.sec-head .rule {
+    float: left;
+    width: 58%;
+    height: 8px;
+    margin: 16px 0 0 24px;
+    background: url("../images/hall/tile-dot-gold.png") left top repeat-x;
+    border-top: 1px solid rgba(176, 141, 87, 0.45);
+    box-sizing: content-box;
+}
+
+/* 通用正文 */
+.text {
+    font-size: 15px;
+    line-height: 2.15;
+    color: #4a4138;
+    letter-spacing: 0.6px;
+    text-align: justify;
+}
+
+/* ---------- 4. 页脚 / 返回顶部 / 灯箱 ---------- */
+.footer {
+    padding: 34px 0 40px;
+    border-top: 1px solid rgba(120, 100, 70, 0.16);
+    background: rgba(246, 241, 229, 0.55);
+    text-align: center;
+}
+
+/* 一小串金点：26×8 的图块平铺 8 次 */
+.footer .f-orn {
+    width: 210px;
+    height: 8px;
+    margin: 0 auto 16px;
+    background: url("../images/hall/tile-footer-dots.png") left top repeat-x;
+}
+
+.footer p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #7d6d58;
+}
+
+.to-top {
+    position: fixed;
+    right: 34px;
+    bottom: 46px;
+    z-index: 400;
+    width: 46px;
+    height: 46px;
+    line-height: 44px;
+    text-align: center;
+    font-size: 17px;
+    color: #8a6a3d;
+    border: 1px solid #b08d57;
+    border-radius: 50%;
+    background: rgba(250, 246, 236, 0.92);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.to-top:hover {
+    background: #b08d57;
+    color: #fff;
+}
+
+/* 灯箱：fixed 铺满窗口，暗底，图片居中 */
+.lightbox {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 19, 14, 0.88);
+    cursor: pointer;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 84%;
+    max-height: 82%;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox .lb-tip {
+    position: absolute;
+    left: 0;
+    bottom: 26px;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #d9cbb2;
+}
+
+/* ---------- 5. 叙述文字 / 引语 / 年表 / 要点清单 ---------- */
+.prose {
+    width: 880px;
+    margin: 0 auto;
+}
+
+.prose p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 2.2;
+    letter-spacing: 0.6px;
+    color: #4a4138;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+.prose p:last-child {
+    margin-bottom: 0;
+}
+
+/* 首段当导语：不加缩进，字号略大 */
+.prose .lead {
+    font-size: 17.5px;
+    color: #2f2820;
+    text-indent: 0;
+}
+
+.prose strong {
+    color: #2a231b;
+    font-weight: 600;
+}
+
+/* 引语：上下各一道金线，居中排列 */
+.verse {
+    width: 880px;
+    margin: 38px auto 0;
+    padding: 34px 40px;
+    border-top: 1px solid rgba(176, 141, 87, 0.5);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.5);
+    text-align: center;
+}
+
+.verse p {
+    font-size: 21px;
+    line-height: 2;
+    letter-spacing: 4px;
+    color: #2a231b;
+}
+
+.verse .from {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #8a7a62;
+}
+
+/* 年表：左侧金线串朱砂圆点 */
+.chrono {
+    width: 900px;
+    margin: 0 auto;
+    padding-left: 22px;
+    border-left: 1px solid rgba(176, 141, 87, 0.45);
+}
+
+.chrono li {
+    position: relative;
+    padding: 0 0 26px 18px;
+}
+
+.chrono li:last-child {
+    padding-bottom: 0;
+}
+
+.chrono li::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    background: #b7362f;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(183, 54, 47, 0.12);
+}
+
+.chrono .year {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #241f19;
+}
+
+.chrono p {
+    font-size: 14.5px;
+    line-height: 2;
+    color: #5a5045;
+    text-align: justify;
+}
+
+/* 要点清单：词条绝对定位在左，说明在右，避免浮动换行错位 */
+.check-list {
+    width: 900px;
+    margin: 0 auto;
+}
+
+.check-list li {
+    position: relative;
+    padding: 0 0 20px 118px;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed rgba(176, 141, 87, 0.3);
+}
+
+.check-list li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.check-list .k {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: #b7362f;
+}
+
+.check-list p {
+    font-size: 15px;
+    line-height: 2.05;
+    color: #4a4138;
+    text-align: justify;
+}

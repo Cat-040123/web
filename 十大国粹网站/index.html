@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="十大国粹,中国传统文化,书法,武术,中医,京剧,茶道,瓷器,汉服,围棋,剪纸,刺绣">
+    <meta name="description" content="华夏十粹：以书法、武术、中医、京剧、茶道、瓷器、汉服、围棋、剪纸、刺绣十种国粹为线索，介绍中国传统文化的来路与当代传承。">
+    <title>华夏十粹 · 十种国粹，千年底色</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= 顶部：品牌 + 导航栏 ================= -->
+    <div class="site-header">
+        <div class="wrap header-inner clearfix">
+            <div class="brand">
+                <a href="index.html">
+                    <span class="seal">粹</span>
+                    <span class="brand-name">华夏十粹</span>
+                    <span class="brand-sub">十种国粹 · 千年底色</span>
+                </a>
+            </div>
+            <ul class="nav">
+                <li><a class="active" href="index.html">首页</a></li>
+                <li class="has-sub">
+                    <a href="html/gallery.html">十大国粹</a>
+                    <ul class="nav-sub">
+                        <li class="first"><a href="html/shufa.html">书法</a></li>
+                        <li><a href="html/wushu.html">武术</a></li>
+                        <li><a href="html/zhongyi.html">中医</a></li>
+                        <li><a href="html/jingju.html">京剧</a></li>
+                        <li><a href="html/chadao.html">茶道</a></li>
+                        <li><a href="html/ciqi.html">瓷器</a></li>
+                        <li><a href="html/hanfu.html">汉服</a></li>
+                        <li><a href="html/weiqi.html">围棋</a></li>
+                        <li><a href="html/jianzhi.html">剪纸</a></li>
+                        <li><a href="html/cixiu.html">刺绣</a></li>
+                    </ul>
+                </li>
+                <li><a href="html/heritage.html">传承与体验</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="wrap main">
+
+        <!-- ================= 一、首页轮播横幅 ================= -->
+        <!-- 轮播结构全部手写：每一屏是一个 .slide，按钮与圆点也在结构里，js/main.js 只负责切换 -->
+        <div class="slider">
+
+            <div class="slide active" id="s1" style="background-image: url('images/hero.jpg');">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">中国传统十大国粹</p>
+                    <h1>华夏十粹</h1>
+                    <p class="hero-sub">十种国粹，千年底色</p>
+                    <p class="hero-desc">书法写风骨，武术练筋骨，中医养身心，京剧唱悲欢。十种活着的中国，等你一一走近。</p>
+                    <a class="btn" href="html/gallery.html">走进十粹图谱</a>
+                </div>
+            </div>
+
+            <div class="slide" id="s2" style="background-image: url('images/jingju.jpg');">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">国之精粹 · 肆</p>
+                    <h1>京剧</h1>
+                    <p class="hero-sub">一桌二椅，唱念做打</p>
+                    <p class="hero-desc">生旦净丑各有分工，红黑白金各有所指。看一出戏，先看懂那张脸。</p>
+                    <a class="btn" href="html/jingju.html">看京剧详解</a>
+                </div>
+            </div>
+
+            <div class="slide" id="s3" style="background-image: url('images/ciqi.jpg');">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">国之精粹 · 陆</p>
+                    <h1>瓷器</h1>
+                    <p class="hero-sub">白如玉，明如镜</p>
+                    <p class="hero-desc">土与火相遇，烧出千年颜色。一件青花，半部中外往来史。</p>
+                    <a class="btn" href="html/ciqi.html">看瓷器展厅</a>
+                </div>
+            </div>
+
+            <div class="slide" id="s4" style="background-image: url('images/hanfu.jpg');">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">国之精粹 · 柒</p>
+                    <h1>汉服</h1>
+                    <p class="hero-sub">交领右衽，衣冠上国</p>
+                    <p class="hero-desc">从深衣到襦裙，从纹样到礼仪。四件出土的衣裳，还留着当年的针脚。</p>
+                    <a class="btn" href="html/hanfu.html">看汉服展厅</a>
+                </div>
+            </div>
+
+            <div class="slide" id="s5" style="background-image: url('images/weiqi.jpg');">
+                <div class="hero-text">
+                    <p class="hero-eyebrow">国之精粹 · 捌</p>
+                    <h1>围棋</h1>
+                    <p class="hero-sub">黑白之间，纵横十九道</p>
+                    <p class="hero-desc">从王积薪到柯洁，一千三百年八个名字。落子无悔，是棋也是人生。</p>
+                    <a class="btn" href="html/weiqi.html">看围棋展厅</a>
+                </div>
+            </div>
+
+            <span class="slider-arrow prev" onclick="prevSlide()">&lt;</span>
+            <span class="slider-arrow next" onclick="nextSlide()">&gt;</span>
+
+            <div class="slider-dots">
+                <span class="on" id="d1" onclick="showSlide(1)"></span>
+                <span id="d2" onclick="showSlide(2)"></span>
+                <span id="d3" onclick="showSlide(3)"></span>
+                <span id="d4" onclick="showSlide(4)"></span>
+                <span id="d5" onclick="showSlide(5)"></span>
+            </div>
+
+        </div>
+
+        <!-- ================= 二、图文两栏：何为「国粹」 ================= -->
+        <div class="section">
+            <div class="section-head">
+                <h2>何为「国粹」</h2>
+                <p>十种足以代表中国的文化形态</p>
+            </div>
+            <div class="two-col clearfix">
+                <div class="col-text">
+                    <p class="lead-para">「国粹」指一个国家文化中最具代表性、最值得珍视的部分。它不是博物馆玻璃柜里的标本，而是仍然在被人使用、被人喜爱的东西。</p>
+                    <p>本站选取的十种国粹，覆盖了中国人生活的四个侧面：<strong>书弈</strong>（书法、围棋）、<strong>武医</strong>（武术、中医）、<strong>戏服</strong>（京剧、汉服）、<strong>器俗</strong>（茶道、瓷器、剪纸、刺绣）。
+                    </p>
+                    <p>它们有的被列入了联合国教科文组织的人类非物质文化遗产代表作名录，例如中国书法（2009 年）、京剧（2010 年）、中国剪纸（2009 年）、太极拳（2020
+                        年）；也有的以技艺、习俗的方式活在日常生活里，没有名录加身，却同样一脉未断。</p>
+                    <p>一盏茶、一方砚、一张窗花，都是可以被触摸的文明。<a href="html/heritage.html">在「传承与体验」里</a>，你能看到它们今天的样子。</p>
+                </div>
+                <div class="col-media">
+                    <img src="images/shufa.jpg" alt="宣纸、毛笔与砚台" title="笔墨纸砚">
+                    <p class="caption">笔墨纸砚：书法最基本的四件旧物</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 三、卡片布局：十大国粹 ================= -->
+        <div class="section">
+            <div class="section-head">
+                <h2>十大国粹</h2>
+                <p>从书与弈，到武与医；从戏与服，到器与俗</p>
+            </div>
+            <div class="cards clearfix">
+
+                <div class="card">
+                    <a class="card-link" href="html/shufa.html">
+                        <div class="card-img"><img src="images/shufa.jpg" alt="书法：宣纸、毛笔与砚台" title="书法"></div>
+                        <div class="card-body">
+                            <span class="card-no">壹</span>
+                            <h3>书法</h3>
+                            <p>一笔一画见风骨。篆隶楷行草五体，是汉字的艺术化书写。</p>
+                            <span class="card-tag">书弈</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/wushu.html">
+                        <div class="card-img"><img src="images/wushu.jpg" alt="武术：水墨剪影的拳势" title="武术"></div>
+                        <div class="card-body">
+                            <span class="card-no">贰</span>
+                            <h3>武术</h3>
+                            <p>止戈为武，内外兼修。刚柔并济既是技击，也是养生。</p>
+                            <span class="card-tag">武医</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/zhongyi.html">
+                        <div class="card-img"><img src="images/zhongyi.jpg" alt="中医：药柜、铜臼与药材" title="中医"></div>
+                        <div class="card-body">
+                            <span class="card-no">叁</span>
+                            <h3>中医</h3>
+                            <p>望闻问切，辨证施治。以阴阳五行观察身体的一门古老医学。</p>
+                            <span class="card-tag">武医</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/jingju.html">
+                        <div class="card-img"><img src="images/jingju.jpg" alt="京剧：红白脸谱与凤冠" title="京剧"></div>
+                        <div class="card-body">
+                            <span class="card-no">肆</span>
+                            <h3>京剧</h3>
+                            <p>生旦净丑，唱念做打。一桌二椅，唱尽人间悲欢。</p>
+                            <span class="card-tag">戏服</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/chadao.html">
+                        <div class="card-img"><img src="images/chadao.jpg" alt="茶道：紫砂壶与两只茶盏" title="茶道"></div>
+                        <div class="card-body">
+                            <span class="card-no">伍</span>
+                            <h3>茶道</h3>
+                            <p>一盏清茶，一期一会。从唐宋点茶，到今日工夫茶。</p>
+                            <span class="card-tag">器俗</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/ciqi.html">
+                        <div class="card-img"><img src="images/ciqi.jpg" alt="瓷器：青花缠枝瓶" title="瓷器"></div>
+                        <div class="card-body">
+                            <span class="card-no">陆</span>
+                            <h3>瓷器</h3>
+                            <p>白如玉，明如镜。土与火的相遇，烧出千年颜色。</p>
+                            <span class="card-tag">器俗</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/hanfu.html">
+                        <div class="card-img"><img src="images/hanfu.jpg" alt="汉服：交领右衽的长衫" title="汉服"></div>
+                        <div class="card-body">
+                            <span class="card-no">柒</span>
+                            <h3>汉服</h3>
+                            <p>交领右衽，宽袍大袖。衣冠之上，是礼仪与秩序。</p>
+                            <span class="card-tag">戏服</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/weiqi.html">
+                        <div class="card-img"><img src="images/weiqi.jpg" alt="围棋：楸木棋盘与黑白子" title="围棋"></div>
+                        <div class="card-body">
+                            <span class="card-no">捌</span>
+                            <h3>围棋</h3>
+                            <p>黑白之间，纵横十九道。落子无悔，是棋也是人生。</p>
+                            <span class="card-tag">书弈</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/jianzhi.html">
+                        <div class="card-img"><img src="images/jianzhi.jpg" alt="剪纸：红纸窗花" title="剪纸"></div>
+                        <div class="card-body">
+                            <span class="card-no">玖</span>
+                            <h3>剪纸</h3>
+                            <p>一纸一剪，镂空成花。窗上的红，是最朴素的祝福。</p>
+                            <span class="card-tag">器俗</span>
+                        </div>
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <a class="card-link" href="html/cixiu.html">
+                        <div class="card-img"><img src="images/cixiu.jpg" alt="刺绣：织金云纹的针脚" title="刺绣"></div>
+                        <div class="card-body">
+                            <span class="card-no">拾</span>
+                            <h3>刺绣</h3>
+                            <p>以针代笔，以线代墨。苏湘粤蜀四大名绣，各有针法。</p>
+                            <span class="card-tag">器俗</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= 四、引语长条 ================= -->
+        <div class="quote">
+            <p>天有时，地有气，材有美，工有巧。合此四者，然后可以为良。</p>
+            <span class="from">——《周礼 · 考工记》</span>
+        </div>
+
+        <!-- ================= 五、三栏精选图文 ================= -->
+        <div class="section">
+            <div class="section-head">
+                <h2>从这里读起</h2>
+                <p>六个入口，六种看法</p>
+            </div>
+            <div class="feature-list clearfix">
+
+                <div class="feature">
+                    <a class="img-link" href="html/jingju.html">
+                        <img src="images/jingju.jpg" alt="京剧脸谱" title="京剧">
+                    </a>
+                    <div class="feature-text">
+                        <h3><a href="html/jingju.html">京剧：一桌二椅，唱念做打</a></h3>
+                        <p>生旦净丑如何分工？脸谱上的红黑白金各代表什么？走进单页详解，看懂一出戏的门道。</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <img src="images/chadao.jpg" alt="茶席与茶汤" title="茶道">
+                    <div class="feature-text">
+                        <h3><a href="html/chadao.html">茶道：从唐煮宋点到工夫茶</a></h3>
+                        <p>中国人喝茶的方式变了上千年。一盏茶里，藏着器物、礼仪与待客的分寸。</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <img src="images/ciqi.jpg" alt="瓷器：青花缠枝瓶" title="瓷器">
+                    <div class="feature-text">
+                        <h3><a href="html/ciqi.html">瓷器：五窑口，一条釉色线</a></h3>
+                        <p>汝官哥钧定各是什么脾气？五件馆藏实拍加三件重器，从釉色与开片里读一千年。</p>
+                    </div>
+                </div>
+
+                <div class="feature newline">
+                    <img src="images/hanfu.jpg" alt="汉服：交领右衽的长衫" title="汉服">
+                    <div class="feature-text">
+                        <h3><a href="html/hanfu.html">汉服：八个朝代，一条衣线</a></h3>
+                        <p>深衣、襦裙、圆领袍、褙子怎么穿？另附四件出土衣裳的实拍，看真实的针脚与纹样。</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <img src="images/weiqi.jpg" alt="围棋：楸木棋盘与黑白子" title="围棋">
+                    <div class="feature-text">
+                        <h3><a href="html/weiqi.html">围棋：从王积薪到柯洁</a></h3>
+                        <p>棋待诏、当湖十局、擂台连胜——一千三百年八个名字，和一套今天还在用的棋理。</p>
+                    </div>
+                </div>
+
+                <div class="feature last">
+                    <img src="images/inherit.jpg" alt="老匠人与学徒在工坊" title="传承">
+                    <div class="feature-text">
+                        <h3><a href="html/heritage.html">传承：谁在把手艺往下交</a></h3>
+                        <p>非遗传承人、校园工坊、数字存档——十种国粹今天靠什么活下去，又缺什么。</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= 页脚 ================= -->
+    <div class="site-footer">
+        <div class="wrap clearfix">
+            <div class="foot-col">
+                <h4>华夏十粹</h4>
+                <p>一个介绍中国传统十大国粹的静态网站，用宣纸、墨色与朱砂，讲十种还在呼吸的文明。</p>
+            </div>
+            <div class="foot-col">
+                <h4>站内导航</h4>
+                <ul>
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="gallery.html">十粹图谱（十项总览）</a></li>
+                    <li><a href="shufa.html">书法详解</a></li>
+                    <li><a href="jingju.html">京剧详解</a></li>
+                    <li><a href="html/ciqi.html">瓷器展厅</a></li>
+                    <li><a href="html/hanfu.html">汉服展厅</a></li>
+                    <li><a href="html/weiqi.html">围棋展厅</a></li>
+                    <li><a href="heritage.html">传承与体验</a></li>
+                </ul>
+            </div>
+            <div class="foot-col last">
+                <h4>关于本站</h4>
+                <p>课程实践作品，页面内容用于传统文化科普，图片为水墨风格的概念插画，不作史料依据。</p>
+                <p>技术说明：HTML + CSS + 原生 JavaScript，未使用任何第三方框架。</p>
+            </div>
+            <div class="foot-bottom">
+                © 2026 华夏十粹 · 中国传统十大国粹主题网站 · 课程实践作品
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,433 @@
+@charset "utf-8";
+/* =============================================================
+   08 汉服专题页 · 专属样式（只用已学知识版）
+   1. 头部
+   2. 汉服起源（八朝时间轴）
+   3. 朱红段落：款式 + 纹样
+   4. 汉服礼仪与当代复兴
+   5. 馆藏实物（四件出土衣裳）
+   ============================================================= */
+
+/* ---------- 1. 头部 ---------- */
+.hf-hero {
+    padding: 54px 0 30px;
+    text-align: center;
+}
+
+.hf-title {
+    display: inline-block;
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 12px;
+    color: #1f1a14;
+}
+
+/* 标题右侧的圆形篆印：单行文字靠行高垂直居中 */
+.hf-emblem {
+    display: inline-block;
+    width: 62px;
+    height: 62px;
+    margin-left: 20px;
+    vertical-align: middle;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 60px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-align: center;
+    color: #7d5c33;
+    border: 1px solid #c2a877;
+    border-radius: 50%;
+    background: #f0dfbd;
+    box-shadow: inset 0 0 0 3px rgba(255, 252, 244, 0.55), 0 0 0 4px rgba(194, 168, 119, 0.22);
+}
+
+.hf-sub {
+    margin-top: 16px;
+    font-size: 24px;
+    letter-spacing: 9px;
+    color: #4a3f33;
+}
+
+/* ---------- 2. 汉服起源 ---------- */
+.origin {
+    padding: 14px 0 48px;
+}
+
+.origin-panel {
+    padding: 26px 34px 30px;
+    border-radius: 14px;
+    background: rgba(250, 246, 236, 0.74);
+    box-shadow: 0 12px 32px rgba(120, 95, 60, 0.07);
+}
+
+.panel-title {
+    margin-bottom: 14px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #2a231b;
+}
+
+.panel-title.light {
+    color: #fdf4e4;
+}
+
+/* 八朝服饰时间轴 */
+.tl-list {
+    position: relative;
+    /* 父级建立 BFC 包住浮动的八朝格子；顶部 12px 留给图片悬停上浮 */
+    padding: 12px 0 0;
+    overflow: hidden;
+}
+
+/* 时间轴主线 */
+.tl-list::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    height: 1px;
+    background: rgba(150, 118, 78, 0.7);
+}
+
+.tl-item {
+    position: relative;
+    float: left;
+    width: 12.5%;
+    padding-bottom: 32px;
+    text-align: center;
+}
+
+.tl-item img {
+    height: 198px;
+    margin: 0 auto;
+    transition: transform 0.45s ease;
+}
+
+.tl-item:hover img {
+    transform: translateY(-6px);
+}
+
+.tl-name {
+    margin-top: 12px;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #3a3129;
+}
+
+/* 轴线上的小圆点：外面一圈米白阴影，在线上“挖”出一个缺口 */
+.tl-dot {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    background: #b08d57;
+    box-shadow: 0 0 0 3px rgba(252, 248, 238, 0.95);
+}
+
+.origin-note {
+    font-size: 14.5px;
+    line-height: 2.05;
+    letter-spacing: 0.5px;
+    color: #5b5044;
+    text-align: justify;
+}
+
+/* ---------- 3. 朱红段落 ---------- */
+/* 红纸当底图铺满整段，四角再压一圈暗影 */
+.band-red {
+    background-color: #a63d37;
+    background-image: url("../images/hall/paper-red.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 160px rgba(92, 22, 18, 0.28);
+}
+
+.style-sec {
+    padding: 52px 0 6px;
+}
+
+/* 款式面板：半透明浅红，浮在朱红底上 */
+.style-panel {
+    padding: 22px 26px 26px;
+    border: 1px solid rgba(255, 245, 235, 0.22);
+    border-radius: 12px;
+    background: rgba(252, 232, 220, 0.2);
+    box-shadow: 0 18px 40px rgba(80, 20, 18, 0.16);
+}
+
+.style-list {
+    /* 父级建立 BFC 清浮动；上下各留 8px，给卡片 hover 的 translateY(-5px) 让位 */
+    margin: -8px -11px;
+    padding: 8px 0;
+    overflow: hidden;
+}
+
+.style-item {
+    float: left;
+    width: 25%;
+    padding: 0 11px;
+}
+
+.style-card {
+    padding: 12px 12px 8px;
+    border-radius: 8px;
+    background: #f8f0df;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.style-card img {
+    height: 224px;
+    margin: 0 auto;
+    transition: transform 0.45s ease;
+}
+
+.style-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 30px rgba(72, 20, 18, 0.28);
+}
+
+.style-card:hover img {
+    transform: scale(1.04);
+}
+
+.style-label {
+    overflow: hidden;
+    margin-top: 8px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #4a3b2c;
+}
+
+.style-label span {
+    float: left;
+}
+
+.style-label em {
+    float: right;
+    padding-top: 3px;
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1px;
+    color: #8a7355;
+}
+
+/* 传统纹样 */
+.orn-row {
+    margin: 46px -10px 0;
+    overflow: hidden;
+}
+
+.orn {
+    float: left;
+    padding: 0 10px;
+}
+
+/* 云纹 / 回纹 / 瑞兽纹 三等分 */
+.orn--a,
+.orn--b,
+.orn--c {
+    width: 33.333%;
+}
+
+.orn-name {
+    margin-bottom: 12px;
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #fdf1de;
+}
+
+.orn-pic {
+    display: block;
+}
+
+/* 纹样按高度统一，宽度等比缩放后居中，不压扁图案 */
+.orn-pic img {
+    height: 88px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.orn-note {
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    color: rgba(255, 243, 230, 0.92);
+}
+
+/* ---------- 4. 汉服礼仪与当代复兴 ---------- */
+.ritual {
+    padding: 26px 0 66px;
+}
+
+.ritual-panel {
+    padding: 34px 40px 38px;
+    border-radius: 12px;
+    background: rgba(250, 244, 232, 0.94);
+    box-shadow: 0 18px 44px rgba(80, 20, 18, 0.22);
+}
+
+/* 标题与两侧点线用 flex 排成一行：点线是固定宽度的子项，永远压不到字 */
+.ritual-title {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: #2a231b;
+}
+
+/* 末字后多出 7px 字距，左侧补同样的量才是真的居中 */
+.ritual-title span {
+    padding-left: 7px;
+}
+
+/* 两侧各 120px 的虚线，靠 margin-top 落到文字中线上 */
+.ritual-title::before,
+.ritual-title::after {
+    content: "";
+    width: 120px;
+    height: 0;
+    margin: 28px 26px 0;
+    border-top: 1px dashed #c2a877;
+}
+
+.ritual-cols {
+    margin: 0 -20px;
+    overflow: hidden;
+}
+
+.ritual-col {
+    float: left;
+    width: 33.3333%;
+    padding: 0 20px;
+}
+
+.ritual-col h3 {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2b241c;
+}
+
+.ritual-col h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b7362f;
+}
+
+.ritual-col p {
+    font-size: 13.5px;
+    line-height: 2.05;
+    color: #5c5145;
+    text-align: justify;
+}
+
+/* ---------- 5. 馆藏实物（四件出土衣裳） ---------- */
+.relics {
+    padding: 58px 0 26px;
+}
+
+.relic-lead {
+    margin: -2px 0 26px;
+    font-size: 14.5px;
+    line-height: 2.05;
+    letter-spacing: 0.5px;
+    color: #5b5044;
+    text-align: justify;
+}
+
+.relic-list {
+    margin: 0 -11px;
+    padding-bottom: 6px;
+    overflow: hidden;
+}
+
+.relic-item {
+    float: left;
+    width: 25%;
+    padding: 0 11px;
+}
+
+/* 图版：米白底 + 细褐框，照片按框内最大尺寸缩放，整件衣裳都在框里 */
+.relic-pic {
+    position: relative;
+    height: 268px;
+    padding: 9px;
+    border: 1px solid rgba(150, 118, 78, 0.24);
+    border-radius: 4px;
+    background: #f8f3e8;
+    box-shadow: 0 10px 24px rgba(120, 95, 60, 0.07);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.relic-pic img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 9px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.45s ease;
+}
+
+.relic-item:hover .relic-pic {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(120, 95, 60, 0.13);
+}
+
+.relic-item:hover .relic-pic img {
+    transform: translate(-50%, -50%) scale(1.04);
+}
+
+.relic-name {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2a231b;
+}
+
+.relic-name em {
+    margin-left: 9px;
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1px;
+    color: #a8453f;
+}
+
+/* 收藏地最长会占两行，留足两行高度，四件正文才能对齐 */
+.relic-meta {
+    min-height: 42px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+    color: #8a7355;
+}
+
+.relic-text {
+    margin-top: 9px;
+    font-size: 13.5px;
+    line-height: 1.95;
+    color: #5c5145;
+    text-align: justify;
+}

@@ -1,0 +1,541 @@
+@charset "utf-8";
+/* =============================================================
+   09 围棋专题页 · 专属样式（只用已学知识版）
+   1. 头部：标题 + 术语卡片
+   2. 牛皮纸段落：围棋起源 / 四位名家
+   3. 棋理智慧
+   4. 棋手谱（中线左右交替）
+   ============================================================= */
+
+/* ---------- 1. 头部 ---------- */
+/* 棋盘暗纹做成 42×42 的透明小图块，横向纵向平铺，代替渐变画的网格 */
+.wq-hero {
+    position: relative;
+    padding: 42px 0 52px;
+    background-color: rgba(247, 242, 230, 0.72);
+    background-image: url("../images/hall/tile-grid-42.png");
+}
+
+/* 左右两栏都浮动，wrap 用 overflow 建立 BFC 包住它们 */
+.wq-hero .wrap {
+    overflow: hidden;
+}
+
+.wq-hero-left {
+    float: left;
+    width: 51%;
+    /* 左侧留 30px：给 .wq-frame::before 那条错位金线让出位置 */
+    padding: 46px 0 34px 30px;
+}
+
+/* 标题外层的金色细线方框（两条错位叠放，模仿装裱） */
+.wq-frame {
+    position: relative;
+    padding: 16px 0 14px 10px;
+}
+
+.wq-frame::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: -14px;
+    right: -12px;
+    bottom: -12px;
+    border: 1px solid rgba(176, 141, 87, 0.5);
+}
+
+.wq-frame::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 0;
+    right: -26px;
+    bottom: -26px;
+    border: 1px solid rgba(176, 141, 87, 0.26);
+}
+
+.wq-frame h1 {
+    font-size: 88px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 8px;
+    color: #1d1913;
+}
+
+.wq-frame p {
+    margin-top: 20px;
+    font-size: 25px;
+    letter-spacing: 7px;
+    color: #3a322a;
+}
+
+/* 右侧术语卡片 */
+.wq-hero-right {
+    float: right;
+    width: 46%;
+    padding-top: 30px;
+}
+
+.term-card {
+    padding: 22px 24px 20px;
+    border: 1px solid #e2d6bd;
+    background: rgba(250, 246, 236, 0.94);
+    box-shadow: 0 16px 36px rgba(92, 70, 40, 0.12);
+}
+
+.term-card h2 {
+    position: relative;
+    margin-bottom: 18px;
+    padding-left: 18px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #2a231b;
+}
+
+.term-card h2 i {
+    position: absolute;
+    left: 0;
+    top: -6px;
+    font-size: 20px;
+    font-style: normal;
+    color: #b08d57;
+}
+
+.term-list {
+    margin: 0 -10px;
+    /* 四个术语格子是浮动的，父级建立 BFC，卡片底色才能包住它们 */
+    overflow: hidden;
+}
+
+.term-item {
+    float: left;
+    width: 25%;
+    padding: 0 10px;
+    border-left: 1px solid rgba(176, 141, 87, 0.28);
+}
+
+.term-item:first-child {
+    border-left: none;
+}
+
+.term-item h3 {
+    margin-bottom: 5px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #241f19;
+}
+
+.term-item strong {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #9a7b45;
+}
+
+.term-item p {
+    font-size: 12.5px;
+    line-height: 1.95;
+    color: #5d5245;
+    text-align: left;
+}
+
+/* ---------- 2. 牛皮纸段落 ---------- */
+.band-kraft {
+    background-color: #c8b18d;
+    background-image: url("../images/hall/paper-kraft.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.origin-sec {
+    padding: 46px 0 54px;
+}
+
+.origin-sec .wrap {
+    overflow: hidden;
+}
+
+.wq-left {
+    position: relative;
+    z-index: 2;
+    float: left;
+    width: 56%;
+    padding-right: 46px;
+}
+
+.wq-right {
+    position: relative;
+    z-index: 2;
+    float: right;
+    width: 44%;
+}
+
+.wq-h2 {
+    position: relative;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #2a231b;
+}
+
+.wq-h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(120, 90, 50, 0.35);
+}
+
+.wq-h3 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #2a231b;
+}
+
+/* 棋谱书影：浮在正文右侧，文字自然绕排 */
+.wq-book {
+    float: right;
+    width: 46%;
+    margin: 0 0 12px 22px;
+}
+
+.wq-book img {
+    width: 100%;
+    box-shadow: 0 14px 24px rgba(70, 48, 22, 0.28);
+}
+
+.wq-p {
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 2.1;
+    color: #483b2b;
+    text-align: justify;
+}
+
+/* 名家卡片 */
+.master-list {
+    /* 父级建立 BFC 清浮动；上下各 8px 给卡片 hover 上浮让位 */
+    margin: -8px -7px;
+    padding: 8px 7px;
+    overflow: hidden;
+}
+
+.master-item {
+    float: left;
+    width: 25%;
+    padding: 0 7px;
+}
+
+.master-card {
+    min-height: 252px;
+    padding: 14px 10px 16px;
+    border-radius: 10px;
+    background: #f7f0de;
+    box-shadow: 0 10px 22px rgba(80, 60, 30, 0.14);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.master-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 28px rgba(70, 50, 25, 0.22);
+}
+
+/* 圆形肖像：图缩进 88px 的圆里并居中，不裁到脸 */
+.master-face {
+    display: block;
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 12px;
+    border: 1px solid rgba(176, 141, 87, 0.6);
+    border-radius: 50%;
+    background: #f1e8d6;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px rgba(250, 246, 236, 0.75);
+}
+
+.master-face img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: 100%;
+    max-height: 100%;
+    transform: translate(-50%, -50%);
+}
+
+.master-card h4 {
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2b241c;
+}
+
+.master-card p {
+    font-size: 12px;
+    line-height: 1.85;
+    color: #6a5c49;
+    text-align: left;
+}
+
+/* ---------- 3. 棋理智慧 ---------- */
+.wq-wisdom {
+    padding: 62px 0 72px;
+    background-color: rgba(247, 243, 232, 0.7);
+    background-image: url("../images/hall/tile-grid-42.png");
+}
+
+.wq-wisdom .wrap {
+    overflow: hidden;
+}
+
+.wisdom-left {
+    float: left;
+    width: 30%;
+}
+
+.wisdom-left h2 {
+    position: relative;
+    padding-left: 24px;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: #1d1913;
+}
+
+/* 左侧一竖线一圆点，像落笔的起手 */
+.wisdom-left h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 6px;
+    width: 1px;
+    background: rgba(176, 141, 87, 0.8);
+}
+
+.wisdom-left h2::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b08d57;
+}
+
+/* 左下角的棋盘点缀，故意摆歪一点，像随手搁在桌上 */
+.wisdom-board {
+    display: block;
+    width: 76%;
+    margin-top: 38px;
+}
+
+.wisdom-board img {
+    width: 100%;
+    transform: rotate(-3deg);
+    box-shadow: 0 16px 26px rgba(70, 50, 25, 0.22);
+}
+
+.wisdom-right {
+    float: right;
+    width: 64%;
+    padding-top: 6px;
+}
+
+.wisdom-item {
+    margin-bottom: 26px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+.wisdom-item:last-child {
+    margin-bottom: 0;
+}
+
+.wisdom-item h3 {
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #2b241c;
+}
+
+.wisdom-item p {
+    font-size: 14px;
+    line-height: 2.05;
+    color: #4d4235;
+    text-align: justify;
+}
+
+/* ---------- 4. 棋手谱 ---------- */
+/* 人物不画肖像：朱砂印压一个姓，沿中线左右交替成谱，节点用黑白棋子 */
+.wq-players .prose {
+    margin-bottom: 46px;
+}
+
+.pr-road {
+    position: relative;
+    width: 980px;
+    margin: 0 auto;
+}
+
+/* 中线：贯穿整谱的一道细线 */
+.pr-road::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    bottom: 14px;
+    width: 1px;
+    margin-left: -0.5px;
+    background: rgba(36, 31, 25, 0.26);
+}
+
+.pr-row {
+    position: relative;
+    display: flex;
+    padding-bottom: 40px;
+}
+
+.pr-row:last-child {
+    padding-bottom: 0;
+}
+
+/* 偶数条靠右，与奇数条错开，形成 Z 字形的谱 */
+.pr-row:nth-child(even) {
+    justify-content: flex-end;
+}
+
+/* 卡片占一半宽，把靠近中线的那 44px 留成空白给引线 */
+.pr-card {
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.pr-row:nth-child(odd) .pr-card {
+    padding-right: 44px;
+}
+
+.pr-row:nth-child(even) .pr-card {
+    padding-left: 44px;
+}
+
+/* 卡片到中线的一小截引线 */
+.pr-card::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    width: 44px;
+    height: 1px;
+    background: rgba(36, 31, 25, 0.22);
+}
+
+.pr-row:nth-child(odd) .pr-card::after {
+    right: 50%;
+}
+
+.pr-row:nth-child(even) .pr-card::after {
+    left: 50%;
+}
+
+/* 节点：黑子白子相间，用 inset 阴影做棋子的受光 */
+.pr-node {
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.pr-row:nth-child(odd) .pr-node {
+    border: 1px solid #14100c;
+    background: #1c1712;
+    box-shadow: inset 3px 3px 5px rgba(255, 255, 255, 0.22), 0 2px 4px rgba(36, 31, 25, 0.22);
+}
+
+.pr-row:nth-child(even) .pr-node {
+    border: 1px solid #c9b99b;
+    background: #fdfaf3;
+    box-shadow: inset -2px -3px 5px rgba(160, 140, 105, 0.35), 0 2px 4px rgba(36, 31, 25, 0.16);
+}
+
+/* 汉字序号，浅到只作肌理，垫在中线另一侧的空处 */
+.pr-no {
+    position: absolute;
+    top: -10px;
+    font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-size: 52px;
+    line-height: 1;
+    color: rgba(36, 31, 25, 0.05);
+}
+
+.pr-row:nth-child(odd) .pr-no {
+    left: 50%;
+    margin-left: 34px;
+}
+
+.pr-row:nth-child(even) .pr-no {
+    right: 50%;
+    margin-right: 34px;
+}
+
+/* 朱砂小印压姓氏 */
+.pl-seal {
+    float: left;
+    width: 40px;
+    height: 40px;
+    margin-top: 2px;
+    border: 1px solid #b7362f;
+    border-radius: 3px;
+    background: #b7362f;
+    color: #f7efe0;
+    font-size: 20px;
+    line-height: 38px;
+    text-align: center;
+    box-shadow: inset 0 0 0 2px rgba(247, 239, 224, 0.35);
+}
+
+.pl-body {
+    margin-left: 56px;
+}
+
+.pl-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #241f19;
+}
+
+.pl-body em {
+    margin-left: 8px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #8a7a62;
+}
+
+.pl-body p {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 2;
+    color: #5a5045;
+    text-align: justify;
+}
