@@ -466,16 +466,6 @@ img {
     transition: color .3s ease;
 }
 
-/* 图谱页的卡片标题是链接，保持墨色，悬停转朱砂 */
-.card-body h3 a {
-    color: #2a2521;
-}
-
-.card-body h3 a:hover {
-    color: #9e2b25;
-    text-decoration: none;
-}
-
 .card:hover .card-body h3 {
     color: #9e2b25;
 }
@@ -601,51 +591,7 @@ img {
     color: #6b6258;
 }
 
-/* ---------- 10. 筛选按钮（配合 JS 使用） ---------- */
-.filter-bar {
-    margin-bottom: 22px;
-    padding: 12px 14px;
-    background-color: #fbf7ee;
-    border: 1px dashed #d9cbb2;
-}
-
-.filter-btn {
-    margin-right: 8px;
-    padding: 0 16px;
-    height: 32px;
-    font-family: "Microsoft YaHei", sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: #4a423a;
-    background-color: #f4ece0;
-    border: 1px solid #d9cbb2;
-    border-radius: 2px;
-    cursor: pointer;
-}
-
-.filter-btn:hover {
-    color: #9e2b25;
-    border-color: #9e2b25;
-}
-
-.filter-btn.on {
-    color: #fbf7ee;
-    background-color: #9e2b25;
-    border-color: #9e2b25;
-}
-
-.filter-tip {
-    font-size: 12px;
-    color: #8b6b3d;
-    letter-spacing: 1px;
-}
-
-/* 被 JS 隐藏的卡片 */
-.card.hide {
-    display: none;
-}
-
-/* ---------- 11. 表格 ---------- */
+/* ---------- 10. 表格 ---------- */
 .table {
     width: 100%;
     border-collapse: collapse;
@@ -685,7 +631,7 @@ img {
     background-color: #f0e3cb;
 }
 
-/* ---------- 12. 脸谱色卡（子页交互区） ---------- */
+/* ---------- 11. 脸谱色卡（子页交互区） ---------- */
 .palette {
     overflow: hidden;
 }
@@ -766,7 +712,7 @@ img {
     min-height: 64px;
 }
 
-/* ---------- 13. 词条列表 ---------- */
+/* ---------- 12. 词条列表 ---------- */
 /* dt / dd 成对排成两栏：dt 定宽在左，dd 占满右边剩余宽度，
    一行只放一对，避免浮动元素重叠导致文字逐行右移 */
 .tips dl {
@@ -827,7 +773,7 @@ img {
     color: #2a2521;
 }
 
-/* ---------- 14. 时间线 ---------- */
+/* ---------- 13. 时间线 ---------- */
 .timeline {
     list-style: none;
     padding: 6px 0 0 8px;
@@ -864,7 +810,7 @@ img {
     color: #9e2b25;
 }
 
-/* ---------- 15. 表单 ---------- */
+/* ---------- 14. 表单 ---------- */
 .form-box {
     padding: 24px 26px 28px;
     background-color: #fbf7ee;
@@ -1012,7 +958,7 @@ img {
     color: #4b5f36;
 }
 
-/* ---------- 16. 页脚 ---------- */
+/* ---------- 15. 页脚 ---------- */
 .site-footer {
     margin-top: 50px;
     padding: 34px 0 18px;
@@ -1081,7 +1027,7 @@ img {
     letter-spacing: 1px;
 }
 
-/* ---------- 17. 首页轮播 ---------- */
+/* ---------- 16. 首页轮播 ---------- */
 /* 轮播样式：四个页面共用同一套类名。
    结构写在页面 HTML 里：.slider 内放若干屏 .slide，外加 .slider-arrow 左右按钮与 .slider-dots 圆点。 */
 .slider {
@@ -1166,7 +1112,7 @@ img {
     background-color: #9e2b25;
 }
 
-/* ---------- 18. 条目页共用：占位空页 ---------- */
+/* ---------- 17. 条目页共用：占位空页 ---------- */
 
 /* 占位空页：还没写完的条目先用这一块站住位置 */
 .empty {
@@ -1207,6 +1153,6 @@ img {
     margin-top: 10px;
 }
 
-/* ---------- 19. 只做 PC 版心 ---------- */
+/* ---------- 18. 只做 PC 版心 ---------- */
 /* 版心固定 1180px，区块宽度用百分比相对版心伸缩；
    按课程要求不做媒体查询，也不做手机适配。 */
