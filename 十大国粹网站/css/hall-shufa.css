@@ -1,0 +1,613 @@
+@charset "utf-8";
+/* =============================================================
+   书法专题页 · 专属样式（只用已学知识版）
+   1. 页面外框与四角中式角饰
+   2. 头部：大标题 + 朱印 + 水墨远山
+   3. 汉字七变（七格图带）
+   4. 书法发展脉络（左列）+ 五体卡片（右侧）
+   5. 五体对照表
+   6. 书家三大家
+   7. 碑与帖（三列）
+   8. 笔墨大图与引语
+   9. 文房四宝（四件错落）
+   10. 落款与钤印（图文两栏）
+   11. 入门三件事
+
+   约定：版心 1180px，不做媒体查询；
+   不用 grid、变量、渐变、关键帧，只用 float / flex / position / transition。
+   ============================================================= */
+
+/* ---------- 1. 页面外框与四角角饰 ---------- */
+/* 外框是一根细金线，四个角各盖一块 44px 的方角，rotate 复用同一套边框 */
+.sf-frame {
+    position: relative;
+    width: 1220px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+    border: 1px solid rgba(176, 141, 87, 0.42);
+}
+
+.sf-corner {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-top: 1px solid #c2a877;
+    border-left: 1px solid #c2a877;
+}
+
+/* 角里再套一个小角，形成回纹的双线感 */
+.sf-corner::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 24px;
+    height: 24px;
+    border-top: 1px solid #c2a877;
+    border-left: 1px solid #c2a877;
+}
+
+.sf-corner.tl {
+    left: -1px;
+    top: -1px;
+}
+
+.sf-corner.tr {
+    right: -1px;
+    top: -1px;
+    transform: rotate(90deg);
+}
+
+.sf-corner.br {
+    right: -1px;
+    bottom: -1px;
+    transform: rotate(180deg);
+}
+
+.sf-corner.bl {
+    left: -1px;
+    bottom: -1px;
+    transform: rotate(270deg);
+}
+
+/* ---------- 2. 头部 ---------- */
+.sf-hero {
+    position: relative;
+    padding: 54px 0 26px;
+    overflow: hidden;
+}
+
+/* 水墨远山：透明 PNG 贴在右边，只占右侧，文字永远不被压到 */
+.sf-hero-mtn {
+    position: absolute;
+    right: -30px;
+    bottom: -4px;
+    width: 660px;
+    height: 236px;
+    background: url("../images/hall/ink-mountain-clear.png") right bottom no-repeat;
+    background-size: contain;
+}
+
+.sf-hero-text {
+    position: relative;
+    z-index: 2;
+    width: 500px;
+}
+
+.sf-hero h1 {
+    font-size: 70px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 12px;
+    color: #221c15;
+}
+
+/* 标题后的朱印：inline-block 才能跟标题排在一行并且能设宽高 */
+.sf-seal {
+    display: inline-block;
+    width: 46px;
+    height: 46px;
+    margin-left: 14px;
+    line-height: 42px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 20px;
+    font-style: normal;
+    letter-spacing: 0;
+    color: #b7362f;
+    border: 2px solid #b7362f;
+    border-radius: 3px;
+}
+
+.sf-hero-sub {
+    position: relative;
+    margin-top: 16px;
+    padding-left: 68px;
+    font-size: 23px;
+    letter-spacing: 7px;
+    color: #4a3f33;
+}
+
+/* 副标题前的一小段金线 */
+.sf-hero-sub::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 19px;
+    width: 50px;
+    height: 1px;
+    background-color: #b08d57;
+}
+
+.sf-hero-note {
+    margin-top: 26px;
+    width: 520px;
+    font-size: 14.5px;
+    line-height: 2.05;
+    letter-spacing: 0.5px;
+    color: #5b5044;
+    text-align: justify;
+}
+
+/* ---------- 3. 汉字七变 ---------- */
+.sf-strip {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sf-strip li {
+    width: 13.6%;
+}
+
+.sf-strip-pic {
+    display: block;
+    padding: 5px;
+    border: 1px solid rgba(150, 118, 78, 0.24);
+    background-color: #f8f3e8;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.sf-strip li:hover .sf-strip-pic {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 24px rgba(120, 95, 60, 0.16);
+}
+
+.sf-strip-pic img {
+    width: 100%;
+}
+
+.sf-strip-name {
+    margin-top: 10px;
+    font-size: 14.5px;
+    letter-spacing: 2px;
+    text-align: center;
+    color: #2a231b;
+}
+
+.sf-strip-year {
+    margin-top: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #a8453f;
+}
+
+.sf-strip-text {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.9;
+    text-align: center;
+    color: #6b6055;
+}
+
+/* ---------- 4. 发展脉络 + 五体卡片 ---------- */
+.sf-body {
+    overflow: hidden;
+}
+
+.sf-trace {
+    float: left;
+    width: 210px;
+    padding-top: 4px;
+}
+
+.sf-trace h3 {
+    margin-bottom: 18px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #2a231b;
+}
+
+/* 左侧一条金线串起朱砂圆点 */
+.sf-trace-list {
+    border-left: 1px solid rgba(176, 141, 87, 0.5);
+}
+
+.sf-trace-list li {
+    position: relative;
+    padding: 0 0 17px 22px;
+    font-size: 14.5px;
+    letter-spacing: 2px;
+    color: #3a3129;
+}
+
+.sf-trace-list li::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #b7362f;
+    box-shadow: 0 0 0 3px rgba(250, 246, 236, 0.95);
+}
+
+.sf-trace-list em {
+    margin-left: 8px;
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1px;
+    color: #a2907a;
+}
+
+.sf-types {
+    float: right;
+    width: 940px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sf-types li {
+    width: 18.2%;
+}
+
+.sf-type-card {
+    padding: 10px 10px 14px;
+    border: 1px solid rgba(176, 141, 87, 0.3);
+    background-color: #faf5e9;
+    box-shadow: 0 10px 22px rgba(120, 95, 60, 0.06);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.sf-type-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 30px rgba(120, 95, 60, 0.16);
+}
+
+.sf-type-card img {
+    width: 100%;
+    border: 1px solid rgba(150, 118, 78, 0.18);
+}
+
+.sf-type-name {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #2a231b;
+}
+
+.sf-type-name em {
+    margin-left: 6px;
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1px;
+    color: #a8453f;
+}
+
+.sf-type-text {
+    margin-top: 7px;
+    font-size: 12.5px;
+    line-height: 1.95;
+    color: #5c5145;
+    text-align: justify;
+}
+
+/* ---------- 5. 五体对照表 ---------- */
+.sf-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(250, 246, 236, 0.72);
+    font-size: 13.5px;
+}
+
+.sf-table caption {
+    padding: 10px 0;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #8a6a3d;
+}
+
+.sf-table th {
+    padding: 12px 10px;
+    background-color: #2a231b;
+    color: #f4ece0;
+    font-weight: 400;
+    letter-spacing: 1px;
+    border: 1px solid #2a231b;
+}
+
+.sf-table td {
+    padding: 11px 12px;
+    line-height: 1.95;
+    color: #4a4138;
+    border: 1px solid rgba(176, 141, 87, 0.28);
+    vertical-align: top;
+}
+
+.sf-table tr:nth-child(2n) td {
+    background-color: rgba(240, 227, 203, 0.5);
+}
+
+.sf-table tr:hover td {
+    background-color: #f0e3cb;
+}
+
+/* ---------- 6. 书家三大家 ---------- */
+.sf-masters {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sf-master {
+    width: 32%;
+}
+
+/* 长卷高度写死，多出来的部分裁掉，三列图片高度才一致 */
+.sf-master-pic {
+    height: 196px;
+    overflow: hidden;
+    border: 1px solid rgba(150, 118, 78, 0.24);
+    background-color: #f8f3e8;
+    transition: box-shadow 0.35s;
+}
+
+.sf-master:hover .sf-master-pic {
+    box-shadow: 0 14px 26px rgba(120, 95, 60, 0.16);
+}
+
+.sf-master-pic img {
+    width: 100%;
+    transition: transform 0.45s;
+}
+
+.sf-master:hover .sf-master-pic img {
+    transform: scale(1.04);
+}
+
+.sf-master h3 {
+    margin: 14px 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #2a231b;
+}
+
+.sf-master h3 em {
+    margin-left: 8px;
+    font-size: 12.5px;
+    font-style: normal;
+    letter-spacing: 1px;
+    color: #a8453f;
+}
+
+.sf-master p {
+    font-size: 13.5px;
+    line-height: 2;
+    color: #5c5145;
+    text-align: justify;
+}
+
+/* ---------- 7. 碑与帖 ---------- */
+.sf-posts {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sf-post {
+    width: 23.2%;
+}
+
+.sf-post-pic {
+    height: 188px;
+    overflow: hidden;
+    border: 1px solid rgba(150, 118, 78, 0.24);
+    background-color: #f8f3e8;
+    transition: box-shadow 0.35s;
+}
+
+.sf-post:hover .sf-post-pic {
+    box-shadow: 0 14px 26px rgba(120, 95, 60, 0.16);
+}
+
+.sf-post-pic img {
+    width: 100%;
+}
+
+.sf-post h3 {
+    margin: 13px 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2a231b;
+}
+
+.sf-post h3 em {
+    margin-left: 8px;
+    font-size: 12px;
+    font-style: normal;
+    color: #a8453f;
+}
+
+.sf-post p {
+    font-size: 13.5px;
+    line-height: 2;
+    color: #5c5145;
+    text-align: justify;
+}
+
+/* ---------- 8. 笔墨大图与引语 ---------- */
+.sf-banner {
+    position: relative;
+    height: 330px;
+    border-top: 1px solid rgba(176, 141, 87, 0.3);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.3);
+    background: url("../images/hall/shufa/hero-shufa.jpg") center center no-repeat;
+    background-size: cover;
+    overflow: hidden;
+}
+
+/* 图上的文字条：半透明墨底压在左下角 */
+.sf-banner-text {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 22px 34px;
+    background-color: rgba(30, 24, 18, 0.58);
+}
+
+.sf-banner-text p {
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: #f6efe2;
+}
+
+.sf-banner-text span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #d8c8ab;
+}
+
+/* ---------- 9. 文房四宝 ---------- */
+.sf-wen {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sf-wen li {
+    width: 23.2%;
+}
+
+/* 第二、四件往下错一截，四件不齐平，像摊在桌上 */
+.sf-wen li:nth-child(2) {
+    margin-top: 30px;
+}
+
+.sf-wen li:nth-child(4) {
+    margin-top: 30px;
+}
+
+.sf-wen-pic {
+    padding: 8px;
+    border: 1px solid rgba(150, 118, 78, 0.24);
+    background-color: #f8f3e8;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.sf-wen li:hover .sf-wen-pic {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 28px rgba(120, 95, 60, 0.15);
+}
+
+.sf-wen-pic img {
+    width: 100%;
+}
+
+.sf-wen h3 {
+    margin-top: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #2a231b;
+}
+
+.sf-wen p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.95;
+    color: #5c5145;
+    text-align: justify;
+}
+
+/* ---------- 10. 落款与钤印 ---------- */
+.sf-seal-row {
+    overflow: hidden;
+}
+
+.sf-seal-pic {
+    float: left;
+    width: 300px;
+    padding: 8px;
+    border: 1px solid rgba(150, 118, 78, 0.24);
+    background-color: #f8f3e8;
+}
+
+.sf-seal-pic img {
+    width: 100%;
+}
+
+.sf-seal-text {
+    float: right;
+    width: 820px;
+    padding-top: 6px;
+}
+
+.sf-seal-text p {
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 2.1;
+    letter-spacing: 0.5px;
+    color: #4a4138;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+.sf-seal-text .sf-quote {
+    padding: 16px 20px;
+    border-left: 3px solid #b08d57;
+    background-color: rgba(250, 246, 236, 0.8);
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #2f2820;
+    text-indent: 0;
+}
+
+/* ---------- 11. 入门三件事 ---------- */
+.sf-steps {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sf-step {
+    width: 31.5%;
+    padding: 22px 20px 24px;
+    border-top: 2px solid #b08d57;
+    background-color: rgba(250, 246, 236, 0.75);
+}
+
+.sf-step-no {
+    display: block;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: #c2a877;
+}
+
+.sf-step h3 {
+    margin: 6px 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2a231b;
+}
+
+.sf-step p {
+    font-size: 13.5px;
+    line-height: 2;
+    color: #5c5145;
+    text-align: justify;
+}
