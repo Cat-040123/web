@@ -363,24 +363,8 @@
     transform: scale(1.04);
 }
 
-.sf-wen-pic--fill img {
+.sf-wen-pic--scene img {
     object-fit: cover;
-    transform: scale(1.32);
-}
-
-.sf-wen-card:hover .sf-wen-pic--fill img {
-    transform: scale(1.36);
-}
-
-.sf-wen-glyph {
-    position: absolute;
-    right: 10px;
-    top: 2px;
-    font-family: "KaiTi", "STKaiti", serif;
-    font-size: 64px;
-    line-height: 1;
-    color: rgba(140, 58, 46, .10);
-    pointer-events: none;
 }
 
 .sf-wen-card h3 {
@@ -422,12 +406,7 @@
     border-bottom-color: var(--accent);
 }
 
-/* ---------- 9. 看大图：点名家、文房的图铺满全屏 ---------- */
-.page-shufa #masters img,
-.page-shufa #wenfang img {
-    cursor: zoom-in;
-}
-
+/* ---------- 9. 看大图：点正文的图铺满全屏 ---------- */
 .sf-shade {
     position: fixed;
     left: 0;
@@ -439,7 +418,6 @@
     align-items: center;
     justify-content: center;
     background-color: rgba(24, 19, 14, .9);
-    cursor: zoom-out;
 }
 
 .sf-shade.on {
