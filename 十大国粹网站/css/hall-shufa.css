@@ -302,53 +302,157 @@
     text-align: justify;
 }
 
-/* ---------- 5. 五体对照表 ---------- */
-.sf-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: rgba(252, 249, 240, 0.72);
-    font-size: 13.5px;
-}
-
-.sf-table caption {
-    padding-bottom: 16px;
+/* ---------- 5. 五体对照：从表格改成一条时间轴 ---------- */
+.sf-cmp-cap {
+    margin-bottom: 6px;
     font-size: 13px;
     letter-spacing: 3px;
     color: #8a7a62;
     text-align: center;
 }
 
-.sf-table th {
-    padding: 13px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: #2a231b;
-    background: rgba(176, 141, 87, 0.16);
-    border: 1px solid rgba(150, 118, 78, 0.28);
+/* 轴在 280px 高处，上下各留一排放卡片的位置 */
+.sf-time {
+    position: relative;
+    height: 560px;
+    margin-top: 8px;
 }
 
-.sf-table td {
-    padding: 14px 12px;
-    line-height: 1.95;
-    color: #4a4138;
+/* 贯穿五体的横线，右端收在草书的节点上 */
+.sf-time-axis {
+    position: absolute;
+    left: 0;
+    top: 280px;
+    width: 90%;
+    height: 1px;
+    background: rgba(176, 141, 87, 0.55);
+}
+
+/* 五列等分浮动，父级 overflow 建 BFC 包住浮动子项 */
+.sf-time-list {
+    position: relative;
+    height: 560px;
+    overflow: hidden;
+}
+
+.sf-time-item {
+    position: relative;
+    float: left;
+    width: 20%;
+    height: 560px;
+}
+
+/* 节点：朱点外圈一道纸色，压在横线上不糊 */
+.sf-time-dot {
+    position: absolute;
+    left: 50%;
+    top: 280px;
+    z-index: 2;
+    width: 13px;
+    height: 13px;
+    margin: -7px 0 0 -7px;
+    background: #b7362f;
+    border: 2px solid #f4efe2;
+    border-radius: 50%;
+}
+
+/* 节点到卡片的一小截竖线 */
+.sf-time-link {
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    background: rgba(176, 141, 87, 0.45);
+}
+
+.sf-time-item--up .sf-time-link {
+    top: 238px;
+    height: 42px;
+}
+
+.sf-time-item--down .sf-time-link {
+    top: 280px;
+    height: 42px;
+}
+
+/* 年代写在节点的另一侧，和卡片分居横线两边 */
+.sf-time-era {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    color: #8a7a62;
+    text-align: center;
+}
+
+.sf-time-item--up .sf-time-era {
+    top: 300px;
+}
+
+.sf-time-item--down .sf-time-era {
+    top: 242px;
+}
+
+/* 卡片上下交替，像轴上的两排注 */
+.sf-time-card {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    padding: 15px 15px 14px;
+    background: rgba(253, 248, 236, 0.9);
     border: 1px solid rgba(150, 118, 78, 0.22);
-    text-align: justify;
+    border-radius: 3px;
+    transition: transform 0.35s, box-shadow 0.35s;
 }
 
-/* 首列书体名：居中、加字距、朱砂色，一眼找到行 */
-.sf-table td:first-child {
-    width: 96px;
-    font-size: 15px;
+.sf-time-item--up .sf-time-card {
+    bottom: 322px;
+}
+
+.sf-time-item--down .sf-time-card {
+    top: 322px;
+}
+
+.sf-time-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px rgba(120, 95, 60, 0.14);
+}
+
+.sf-time-name {
+    font-size: 21px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     color: #b7362f;
     text-align: center;
 }
 
-/* 隔行浅底，五行的表也好读 */
-.sf-table tr:nth-child(even) td {
-    background: rgba(240, 233, 218, 0.55);
+/* 书体名下的短金线，和五体卡片呼应 */
+.sf-time-name::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 1px;
+    margin: 9px auto 0;
+    background: rgba(176, 141, 87, 0.7);
+}
+
+.sf-time-text {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.95;
+    color: #4a4138;
+    text-align: justify;
+}
+
+/* 代表作：虚线上方，弱一档 */
+.sf-time-work {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(150, 118, 78, 0.3);
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #7b6d59;
+    text-align: justify;
 }
 
 /* ---------- 6. 三大家：三等分名帖 ---------- */
