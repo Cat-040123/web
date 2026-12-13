@@ -3,368 +3,556 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="keywords" content="书法,书法展厅,篆书,隶书,楷书,行书,草书,兰亭序,祭侄文稿,文房四宝,十大国粹">
-    <meta name="description" content="书法展厅：从甲骨文到唐楷的汉字七变，篆隶楷行草五体对照，王羲之、颜真卿、柳公权三家名帖，以及笔墨纸砚四件旧物。">
-    <title>书法展厅 · 笔走龙蛇，墨染千秋｜华夏十粹</title>
-    <link rel="stylesheet" href="../css/hall-common.css">
-    <link rel="stylesheet" href="../css/hall-shufa.css?v=20261213">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="书法,书法艺术,篆书,隶书,楷书,行书,草书,兰亭序,祭侄文稿,文房四宝,十大国粹">
+    <meta name="description" content="书法专题：什么是书法、三千年书体脉络、篆隶楷行草五体、六件名家法书与文房四宝。">
+    <title>书法 · 笔墨千秋，心画无声｜华夏十粹</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/topic.css">
+    <link rel="stylesheet" href="../css/hall-shufa.css?v=20261213m">
 </head>
 
-<body>
+<body id="top" class="topic-body page-shufa">
 
-    <!-- ================= 导航栏 ================= -->
-    <div class="nav" id="nav">
-        <div class="nav-inner">
-            <a class="nav-logo" href="../index.html">首页<span>·</span>国粹</a>
-            <ul class="nav-menu">
-                <li><a href="gallery.html">十大国粹</a></li>
-                <li><a href="shufa.html" class="active">书法</a></li>
-                <li><a href="wushu.html">武术</a></li>
-                <li><a href="zhongyi.html">中医</a></li>
-                <li><a href="jingju.html">京剧</a></li>
-                <li><a href="chadao.html">茶道</a></li>
-                <li><a href="ciqi.html">瓷器</a></li>
-                <li><a href="hanfu.html">汉服</a></li>
-                <li><a href="weiqi.html">围棋</a></li>
-                <li><a href="jianzhi.html">剪纸</a></li>
-                <li><a href="cixiu.html">刺绣</a></li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- ================= 头部：左文 + 右侧山水（直接画在纸面上，不裱框） ================= -->
-    <div class="sf-hero">
-        <div class="sf-hero-pic"></div>
-        <div class="wrap">
-            <div class="sf-hero-inner">
-                <h1 class="sf-title">书法展厅<i class="sf-seal">書</i></h1>
-                <p class="sf-sub">笔走龙蛇，墨染千秋</p>
-                <p class="sf-note">同一支毛笔，写出来的不只是字义，还有写字那个人的性情、当时的呼吸。2009 年，中国书法入选联合国教科文组织人类非物质文化遗产代表作名录。</p>
+    <!-- ================= 顶部：品牌 + 导航栏 ================= -->
+    <header class="site-header">
+        <div class="wrap header-inner clearfix">
+            <div class="brand">
+                <a href="../index.html">
+                    <span class="seal">粹</span>
+                    <span class="brand-name">华夏十粹</span>
+                    <span class="brand-sub">十种国粹 · 千年底色</span>
+                </a>
             </div>
-        </div>
-    </div>
-
-    <!-- ================= 一、汉字七变 ================= -->
-    <div class="section">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">汉字七变</h2>
-                <span class="rule"></span>
-            </div>
-
-            <ul class="sf-tl">
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-jiagu.jpg" alt="商代卜骨刻辞拓片，竖行刻字笔笔尖起尖收" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">甲骨文</p>
-                    <p class="sf-tl-year">商</p>
-                    <p class="sf-tl-text">刻在龟甲兽骨上，刀锋瘦硬，笔画起止都是尖的</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-jinwen.jpg" alt="西周毛公鼎铭文拓本，线条圆厚如毛笔所写" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">金文</p>
-                    <p class="sf-tl-year">西周</p>
-                    <p class="sf-tl-text">先刻范再浇铸，线条从瘦硬转为圆厚，有了毛笔的意味</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-shigu.jpg" alt="故宫藏明拓《石鼓文》册局部，字形正方、气势沉稳" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">石鼓文</p>
-                    <p class="sf-tl-year">战国</p>
-                    <p class="sf-tl-text">刻在十块鼓形石上，是大篆的标本，字形正方、气势沉稳</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-xiaozhuan.jpg" alt="秦李斯《峄山碑》拓本，小篆字形长方、左右对称" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">小篆</p>
-                    <p class="sf-tl-year">秦</p>
-                    <p class="sf-tl-text">李斯整理，字形长方、左右对称，汉字第一次有了统一正体</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-li.jpg" alt="汉《曹全碑》拓本局部，蚕头燕尾清楚" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">隶书</p>
-                    <p class="sf-tl-year">汉</p>
-                    <p class="sf-tl-text">蚕头燕尾一出，汉字从「画」走向「写」，这是最大的转折</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-weibei.jpg" alt="北魏《张猛龙碑》拓片，方笔方折、结体雄强" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">魏碑</p>
-                    <p class="sf-tl-year">北魏</p>
-                    <p class="sf-tl-text">方笔方折，刀刻味重，结体雄强，多见于造像记与墓志</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-                <li class="sf-tl-item">
-                    <span class="sf-tl-pic"><img src="../images/hall/shufa/real-tangkai.jpg" alt="唐《颜勤礼碑》拓片，横平竖直、法度严整" onclick="showPic(this.src)"></span>
-                    <p class="sf-tl-name">唐楷</p>
-                    <p class="sf-tl-year">唐</p>
-                    <p class="sf-tl-text">法度严整，横平竖直，一笔一画交代清楚，最适合入门</p>
-                    <span class="sf-tl-dot"></span>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- ================= 二、五体（色带） ================= -->
-    <div class="sf-band sf-band--paper">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">篆隶楷行草 · 五体</h2>
-                <span class="rule"></span>
-            </div>
-
-            <ul class="sf-types">
-                <li class="sf-type-item">
-                    <div class="sf-type-card">
-                        <div class="sf-type-pic"><img src="../images/hall/shufa/real-type-zhuan-crop.jpg" alt="篆书：秦《峄山碑》拓本局部，线条圆转、粗细一致" onclick="showPic(this.src)"></div>
-                        <p class="sf-type-name"><i class="sf-type-seal">秦</i><span class="sf-type-word">篆书</span></p>
-                        <p class="sf-type-text">笔画是「画」出来的：粗细一致，转角圆转，左右对称。写篆要慢，慢里才立得住。</p>
-                    </div>
-                </li>
-                <li class="sf-type-item">
-                    <div class="sf-type-card">
-                        <div class="sf-type-pic"><img src="../images/hall/shufa/real-type-li.jpg" alt="隶书：汉《张迁碑》拓本局部，字形扁方、横画舒展" onclick="showPic(this.src)"></div>
-                        <p class="sf-type-name"><i class="sf-type-seal">汉</i><span class="sf-type-word">隶书</span></p>
-                        <p class="sf-type-text">字形扁方，横画起笔藏锋如蚕头，收笔出锋如燕尾，一波三折，左右舒展。</p>
-                    </div>
-                </li>
-                <li class="sf-type-item">
-                    <div class="sf-type-card">
-                        <div class="sf-type-pic"><img src="../images/hall/shufa/real-type-kai.jpg" alt="楷书：唐《多宝塔碑》拓本局部，起收分明" onclick="showPic(this.src)"></div>
-                        <p class="sf-type-name"><i class="sf-type-seal">唐</i><span class="sf-type-word">楷书</span></p>
-                        <p class="sf-type-text">横平竖直、起收分明，是最规矩的一种体，也是最难写好的一种体。</p>
-                    </div>
-                </li>
-                <li class="sf-type-item">
-                    <div class="sf-type-card">
-                        <div class="sf-type-pic"><img src="../images/hall/shufa/real-type-xing.jpg" alt="行书：东晋王珣《伯远帖》，笔画之间有牵丝" onclick="showPic(this.src)"></div>
-                        <p class="sf-type-name"><i class="sf-type-seal">晋</i><span class="sf-type-word">行书</span></p>
-                        <p class="sf-type-text">楷书的快写，笔画之间有牵丝相连。写得快，还看得懂，日常用得最多。</p>
-                    </div>
-                </li>
-                <li class="sf-type-item">
-                    <div class="sf-type-card">
-                        <div class="sf-type-pic"><img src="../images/hall/shufa/real-type-cao.jpg" alt="草书：唐张旭《古诗四帖》局部，一笔连绵数字" onclick="showPic(this.src)"></div>
-                        <p class="sf-type-name"><i class="sf-type-seal">唐</i><span class="sf-type-word">草书</span></p>
-                        <p class="sf-type-text">笔画连绵，一笔可写数字；狂草更大小错落，读的是气，不只是字。</p>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- ================= 三、五体对照：按年代排成一条时间轴 ================= -->
-    <div class="section">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">五体对照</h2>
-                <span class="rule"></span>
-            </div>
-
-            <p class="sf-cmp-cap">篆隶楷行草 · 年代、笔法与代表作品</p>
-
-            <div class="sf-time">
-                <span class="sf-time-axis"></span>
-                <ul class="sf-time-list">
-                <li class="sf-time-item sf-time-item--up">
-                    <span class="sf-time-link"></span>
-                    <span class="sf-time-dot"></span>
-                    <span class="sf-time-era">先秦至秦</span>
-                    <div class="sf-time-card">
-                        <p class="sf-time-name">篆书</p>
-                        <p class="sf-time-text">线条圆浑匀整，字形修长对称，转角圆转，还留着象形的影子</p>
-                        <p class="sf-time-work">代表作：石鼓文、李斯《峄山碑》</p>
-                    </div>
-                </li>
-                <li class="sf-time-item sf-time-item--down">
-                    <span class="sf-time-link"></span>
-                    <span class="sf-time-dot"></span>
-                    <span class="sf-time-era">秦至汉</span>
-                    <div class="sf-time-card">
-                        <p class="sf-time-name">隶书</p>
-                        <p class="sf-time-text">字形扁方，横画蚕头燕尾、一波三折，左右舒展</p>
-                        <p class="sf-time-work">代表作：《曹全碑》《张迁碑》</p>
-                    </div>
-                </li>
-                <li class="sf-time-item sf-time-item--up">
-                    <span class="sf-time-link"></span>
-                    <span class="sf-time-dot"></span>
-                    <span class="sf-time-era">魏晋至唐</span>
-                    <div class="sf-time-card">
-                        <p class="sf-time-name">楷书</p>
-                        <p class="sf-time-text">横平竖直，一笔一画交代清楚，法度严整，最适合打基础</p>
-                        <p class="sf-time-work">代表作：欧阳询《九成宫醴泉铭》、柳公权《玄秘塔碑》</p>
-                    </div>
-                </li>
-                <li class="sf-time-item sf-time-item--down">
-                    <span class="sf-time-link"></span>
-                    <span class="sf-time-dot"></span>
-                    <span class="sf-time-era">东晋至今</span>
-                    <div class="sf-time-card">
-                        <p class="sf-time-name">行书</p>
-                        <p class="sf-time-text">楷书的连写，笔画之间有牵丝，写得快又看得懂</p>
-                        <p class="sf-time-work">代表作：王羲之《兰亭序》、颜真卿《祭侄文稿》</p>
-                    </div>
-                </li>
-                <li class="sf-time-item sf-time-item--up">
-                    <span class="sf-time-link"></span>
-                    <span class="sf-time-dot"></span>
-                    <span class="sf-time-era">汉至唐</span>
-                    <div class="sf-time-card">
-                        <p class="sf-time-name">草书</p>
-                        <p class="sf-time-text">笔画连绵，一笔可写数十字，狂草更是大小错落、气势奔涌</p>
-                        <p class="sf-time-work">代表作：张旭《古诗四帖》、怀素《自叙帖》</p>
-                    </div>
-                </li>
+            <nav class="main-nav" aria-label="主导航">
+                <ul class="nav">
+                    <li><a href="../index.html">首页</a></li>
+                    <li class="has-sub">
+                        <a href="../index.html#guocui">十大国粹</a>
+                        <ul class="nav-sub">
+                            <li class="first"><a class="active" aria-current="page" href="shufa.html">书法</a></li>
+                            <li><a href="wushu.html">武术</a></li>
+                            <li><a href="zhongyi.html">中医</a></li>
+                            <li><a href="jingju.html">京剧</a></li>
+                            <li><a href="chadao.html">茶道</a></li>
+                            <li><a href="ciqi.html">瓷器</a></li>
+                            <li><a href="hanfu.html">汉服</a></li>
+                            <li><a href="weiqi.html">围棋</a></li>
+                            <li><a href="jianzhi.html">剪纸</a></li>
+                            <li><a href="cixiu.html">刺绣</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="heritage.html">传承与体验</a></li>
                 </ul>
-            </div>
+            </nav>
         </div>
-    </div>
+    </header>
 
-    <!-- ================= 四、三大家 ================= -->
-    <div class="sf-band sf-band--mist">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">三大家：王羲之 · 颜真卿 · 柳公权</h2>
-                <span class="rule"></span>
+    <main class="wrap main topic-main">
+
+        <!-- ================= 面包屑 ================= -->
+        <nav class="tp-crumb" aria-label="面包屑导航">
+            <a href="../index.html">首页</a>
+            <span class="sep">/</span>
+            <a href="../index.html#guocui">十大国粹</a>
+            <span class="sep">/</span>
+            <span class="current">书法</span>
+        </nav>
+
+        <!-- ================= 卷首 ================= -->
+        <section class="tp-hero" aria-labelledby="shufa-title">
+            <div class="tp-hero-bg shufa-hero-bg" aria-hidden="true"></div>
+            <div class="tp-hero-inner">
+                <p class="tp-kicker">国之精粹 · 壹 · 翰墨</p>
+                <h1 id="shufa-title">
+                    <span>书法</span>
+                    <span>心画无声</span>
+                </h1>
+                <p class="tp-hero-sub">笔墨千秋 · 篆隶楷行草</p>
+                <p class="tp-hero-en">CHINESE CALLIGRAPHY</p>
+                <p class="tp-hero-desc">一支笔，一砚墨，把力气、速度与当下的情绪一起留在纸上。三千多年里，字形从刻骨的瘦硬走到纸上的流动——看它，其实是看中国人怎么想、怎么活。</p>
+                <div class="tp-hero-meta">
+                    <span>2009 年 · 中国书法入选人类非物质文化遗产代表作名录</span>
+                    <span>五体书 · 文房四宝</span>
+                </div>
+                <a class="btn tp-btn" href="#origins">走进翰墨</a>
+            </div>
+            <p class="tp-vertical" aria-hidden="true">笔墨千秋 · 心画无声</p>
+            <span class="tp-hero-seal" aria-hidden="true">書</span>
+        </section>
+
+        <!-- ================= 本页目录 ================= -->
+        <nav class="tp-section-nav" aria-label="书法专题目录">
+            <ul>
+                <li><a class="active" href="#origins">壹 · 源流</a></li>
+                <li><a href="#line">贰 · 书脉</a></li>
+                <li><a href="#types">叁 · 五体</a></li>
+                <li><a href="#masters">肆 · 名家</a></li>
+                <li><a href="#wenfang">伍 · 文房</a></li>
+            </ul>
+        </nav>
+
+        <!-- ================= 一、什么是书法 ================= -->
+        <section class="tp-section" id="origins" aria-labelledby="origins-title">
+            <div class="tp-section-head">
+                <div class="tp-heading">
+                    <span class="tp-index">壹</span>
+                    <div>
+                        <h2 id="origins-title">什么是书法</h2>
+                        <p class="tp-sub">一笔一画，都是提前安排好的</p>
+                    </div>
+                </div>
+                <p class="tp-head-note">书法不是把字写好看的手艺，而是一套用毛笔安排空间与节奏的方法。</p>
             </div>
 
-            <ul class="sf-masters">
-                <li class="sf-master">
-                    <div class="sf-master-pic"><img src="../images/hall/shufa/real-lanting-crop.jpg" alt="王羲之《兰亭序》冯承素神龙本，纸面钤满历代收藏印" onclick="showPic(this.src)"></div>
-                    <p class="sf-master-name">王羲之<em>东晋</em></p>
-                    <p class="sf-master-text">《兰亭序》二十八行、三百二十四字，同一篇里「之」字出现二十次，写法各不相同。酒醒后再写数十遍，都写不过那一稿，于是有了「天下第一行书」。</p>
+            <div class="tp-grid-two">
+                <div class="tp-prose">
+                    <p class="tp-lead">书法的难处不在「像不像」，而在看不见的格子里：笔画多粗、行笔多快、整幅留多少白，都要事先想清楚。</p>
+                    <p>它是一套以毛笔为工具的造型系统：笔画的粗细与起收、行笔的快慢与提按、结字的松紧、整幅的疏密，都得在一个看不见的格子里安排妥当。写字的人，把自己的呼吸也一起安排了进去。</p>
+                    <p>它同时是记录，也是表达。甲骨上刻的是占卜，兰亭里写的是雅集，而《祭侄文稿》留下的是一位叔父的痛——同样的工具，承担过完全不同的东西。所以看书法，既看它写了什么，也看落笔那一刻人在什么状态里。</p>
+                    <p>2009 年，中国书法入选联合国教科文组织人类非物质文化遗产代表作名录。今天毛笔早已退出日常书写，可它留下的那套审美——留白、节奏、筋骨——仍写在我们的招牌、书页和春联上。</p>
+                </div>
+
+                <figure class="tp-figure tp-figure-ink">
+                    <img src="../images/hall/shufa/hero-brush.png" width="600" height="800" alt="悬空的毛笔与笔尖落下的墨迹" title="笔落墨开">
+                    <figcaption><span class="tp-figure-seal">笔</span>悬腕落笔，墨随笔走</figcaption>
+                </figure>
+            </div>
+
+            <div class="tp-principle">
+                <strong>关键词</strong>
+                <span>甲骨文</span>
+                <span>金文</span>
+                <span>篆书</span>
+                <span>隶书</span>
+                <span>楷书</span>
+                <span>行书</span>
+                <span>草书</span>
+                <strong class="tp-principle-other">数一数</strong>
+                <span>3000+ 年脉络</span>
+                <span>五体书</span>
+                <span>文房四宝</span>
+            </div>
+        </section>
+
+        <!-- ================= 二、三千年书脉 ================= -->
+        <section class="tp-section" id="line" aria-labelledby="line-title">
+            <div class="tp-section-head">
+                <div class="tp-heading">
+                    <span class="tp-index">贰</span>
+                    <div>
+                        <h2 id="line-title">三千年，一条线</h2>
+                        <p class="tp-sub">从刀刻到笔写，字形一路松开</p>
+                    </div>
+                </div>
+                <p class="tp-head-note">每一段书体，都是一次「写得更快」的尝试，也是一次审美的重排。</p>
+            </div>
+
+            <ol class="sf-flow">
+                <li class="sf-node">
+                    <div class="sf-side sf-side--left">
+                        <div class="sf-item">
+                            <div class="sf-info">
+                                <h3>甲骨 · 金文<span>商 · 西周</span></h3>
+                            </div>
+                            <p>先刀刻，后浇铸。甲骨上的字用刀刻，笔画瘦硬、起止皆尖；到了青铜器上先刻范再浇铸，线条转圆厚，毛笔的意味出来了。</p>
+                        </div>
+                    </div>
+                    <span class="sf-dot" aria-hidden="true"></span>
                 </li>
-                <li class="sf-master">
-                    <div class="sf-master-pic"><img src="../images/hall/shufa/real-jizhi-crop.jpg" alt="颜真卿《祭侄文稿》，稿本满纸涂抹" onclick="showPic(this.src)"></div>
-                    <p class="sf-master-name">颜真卿<em>唐</em></p>
-                    <p class="sf-master-text">《祭侄文稿》是一张涂改满纸的草稿。写到亲人遇难处，笔锋抖得厉害，墨色由浓转枯。后人把它追为「天下第二行书」——动人的不是法度，是那点没忍住的痛。</p>
+
+                <li class="sf-node">
+                    <span class="sf-dot" aria-hidden="true"></span>
+                    <div class="sf-side sf-side--right">
+                        <div class="sf-item">
+                            <div class="sf-info">
+                                <h3>篆书<span>秦</span></h3>
+                            </div>
+                            <p>汉字第一次有了统一正体。李斯整理小篆，字形长方、左右对称，线条等粗圆转。文字的统一，也让政令第一次能推行到同样的字形上。</p>
+                        </div>
+                    </div>
                 </li>
-                <li class="sf-master">
-                    <div class="sf-master-pic"><img src="../images/hall/shufa/real-liugongquan-crop.jpg" alt="柳公权《玄秘塔碑》拓片起首，结字瘦硬挺拔" onclick="showPic(this.src)"></div>
-                    <p class="sf-master-name">柳公权<em>唐</em></p>
-                    <p class="sf-master-text">「颜筋柳骨」里的柳骨，说的就是他。柳体楷书瘦硬挺拔，横细竖粗，棱角分明，《玄秘塔碑》是唐楷入门常临的一本。</p>
+
+                <li class="sf-node">
+                    <div class="sf-side sf-side--left">
+                        <div class="sf-item">
+                            <div class="sf-info">
+                                <h3>隶书<span>汉</span></h3>
+                            </div>
+                            <p>从「画」变成「写」。蚕头燕尾一出，横画一波三折，汉字第一次有了明显的书写速度，也因此有了「笔势」这件事。</p>
+                        </div>
+                    </div>
+                    <span class="sf-dot" aria-hidden="true"></span>
+                </li>
+
+                <li class="sf-node">
+                    <span class="sf-dot" aria-hidden="true"></span>
+                    <div class="sf-side sf-side--right">
+                        <div class="sf-item">
+                            <div class="sf-info">
+                                <h3>楷书<span>魏晋 — 唐</span></h3>
+                            </div>
+                            <p>法度定型的一千年。横平竖直、起收分明，结字有了可教的规矩。此后一千多年，楷书一直是通用正体，也是学书的第一站。</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="sf-node">
+                    <div class="sf-side sf-side--left">
+                        <div class="sf-item">
+                            <div class="sf-info">
+                                <h3>行书 · 草书<span>东晋 — 唐</span></h3>
+                            </div>
+                            <p>把性情写进笔画。牵丝连绵，写得快还看得懂。兰亭、祭侄、自叙都出在这一段——法度之外，终于留下了人的情绪。</p>
+                        </div>
+                    </div>
+                    <span class="sf-dot" aria-hidden="true"></span>
+                </li>
+
+                <li class="sf-node">
+                    <span class="sf-dot" aria-hidden="true"></span>
+                    <div class="sf-side sf-side--right">
+                        <div class="sf-item">
+                            <div class="sf-info">
+                                <h3>传承<span>当代</span></h3>
+                            </div>
+                            <p>毛笔退出日常，没退出审美。碑帖临摹、课堂与展览接着往下传。今天写书法的人，多半仍从一本旧帖的第一页开始。</p>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ================= 三、五体 ================= -->
+        <section class="tp-section" id="types" aria-labelledby="types-title">
+            <div class="tp-section-head">
+                <div class="tp-heading">
+                    <span class="tp-index">叁</span>
+                    <div>
+                        <h2 id="types-title">五体：篆隶楷行草</h2>
+                        <p class="tp-sub">五种写法，五种速度</p>
+                    </div>
+                </div>
+                <p class="tp-head-note">看五体的差别，先看它写字的速度，再看它把力气放在了哪里。</p>
+            </div>
+
+            <div class="sf-five">
+                <article class="sf-type-card">
+                    <figure class="sf-type-pic">
+                        <img src="../images/hall/shufa/real-type-zhuan-crop.jpg" width="600" height="800" alt="篆书拓本，线条圆转等粗" title="篆书">
+                    </figure>
+                    <div class="sf-type-body">
+                        <h3>篆书 <span>秦</span></h3>
+                        <p>线条等粗、转角圆转，字形修长对称。笔笔中锋，写慢才立得住。</p>
+                        <span class="sf-type-tag">《峄山碑》</span>
+                        <span class="sf-type-tag">《石鼓文》</span>
+                    </div>
+                </article>
+
+                <article class="sf-type-card">
+                    <figure class="sf-type-pic">
+                        <img src="../images/hall/shufa/real-type-li.jpg" width="600" height="800" alt="隶书拓本，字形扁方" title="隶书">
+                    </figure>
+                    <div class="sf-type-body">
+                        <h3>隶书 <span>汉</span></h3>
+                        <p>字形扁方，横画蚕头燕尾、一波三折，左右舒展，写起来比篆快得多。</p>
+                        <span class="sf-type-tag">《曹全碑》</span>
+                        <span class="sf-type-tag">《张迁碑》</span>
+                    </div>
+                </article>
+
+                <article class="sf-type-card">
+                    <figure class="sf-type-pic">
+                        <img src="../images/hall/shufa/real-type-kai.jpg" width="600" height="800" alt="楷书拓本，横平竖直" title="楷书">
+                    </figure>
+                    <div class="sf-type-body">
+                        <h3>楷书 <span>魏晋 — 唐</span></h3>
+                        <p>横平竖直、起收分明，法度最严，也最见功夫。先立骨架，再求灵动。</p>
+                        <span class="sf-type-tag">《九成宫》</span>
+                        <span class="sf-type-tag">《多宝塔碑》</span>
+                    </div>
+                </article>
+
+                <article class="sf-type-card">
+                    <figure class="sf-type-pic">
+                        <img src="../images/hall/shufa/real-type-xing.jpg" width="600" height="800" alt="行书墨迹，笔画之间连而不断" title="行书">
+                    </figure>
+                    <div class="sf-type-body">
+                        <h3>行书 <span>东晋</span></h3>
+                        <p>楷书的快写，笔画之间以牵丝相连。写得快还看得懂，日常用得最多。</p>
+                        <span class="sf-type-tag">《兰亭序》</span>
+                        <span class="sf-type-tag">《祭侄文稿》</span>
+                    </div>
+                </article>
+
+                <article class="sf-type-card">
+                    <figure class="sf-type-pic">
+                        <img src="../images/hall/shufa/real-type-cao.jpg" width="600" height="800" alt="草书墨迹，一笔连绵数字" title="草书">
+                    </figure>
+                    <div class="sf-type-body">
+                        <h3>草书 <span>汉 — 唐</span></h3>
+                        <p>一笔可连数字，省笔却不省法。狂草大小错落，读的是气，不只是字。</p>
+                        <span class="sf-type-tag">《自叙帖》</span>
+                        <span class="sf-type-tag">《古诗四帖》</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 四、名家名作 ================= -->
+        <section class="tp-section" id="masters" aria-labelledby="masters-title">
+            <div class="tp-section-head">
+                <div class="tp-heading">
+                    <span class="tp-index">肆</span>
+                    <div>
+                        <h2 id="masters-title">名家名作</h2>
+                        <p class="tp-sub">六件法书，六种落笔的心情</p>
+                    </div>
+                </div>
+                <p class="tp-head-note">碑是刻出来的，帖是写出来的：先分清「碑」与「帖」，再看人。</p>
+            </div>
+
+            <div class="sf-filter" role="group" aria-label="按朝代筛选">
+                <button class="sf-chip on" type="button" data-era="all">全部</button>
+                <button class="sf-chip" type="button" data-era="jin">晋</button>
+                <button class="sf-chip" type="button" data-era="tang">唐</button>
+            </div>
+
+            <ul class="sf-works">
+                <li class="sf-work" data-era="jin">
+                    <figure class="tp-figure">
+                        <img src="../images/hall/shufa/real-lanting-crop.jpg" width="600" height="450" alt="王羲之《兰亭序》神龙本，纸面钤满历代收藏印" title="兰亭序">
+                    </figure>
+                    <h3>《兰亭序》</h3>
+                    <p class="sf-meta">王羲之 · 东晋 · 行书</p>
+                    <details class="sf-detail">
+                        <summary>展开释文</summary>
+                        <p>永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。二十八行、三百二十四字，二十个「之」字写法各不相同，被称为「天下第一行书」。</p>
+                    </details>
+                </li>
+
+                <li class="sf-work" data-era="tang">
+                    <figure class="tp-figure">
+                        <img src="../images/hall/shufa/real-jizhi-crop.jpg" width="600" height="450" alt="颜真卿《祭侄文稿》，稿本满纸涂改" title="祭侄文稿">
+                    </figure>
+                    <h3>《祭侄文稿》</h3>
+                    <p class="sf-meta">颜真卿 · 唐 · 行书</p>
+                    <details class="sf-detail">
+                        <summary>展开释文</summary>
+                        <p>一张涂改满纸的草稿。写到亲人遇难处，笔锋抖得厉害，墨色由浓转枯。后人把它追为「天下第二行书」——动人的不是法度，是那点没忍住的痛。</p>
+                    </details>
+                </li>
+
+                <li class="sf-work" data-era="tang">
+                    <figure class="tp-figure">
+                        <img src="../images/hall/shufa/real-liugongquan-crop.jpg" width="600" height="450" alt="柳公权《玄秘塔碑》拓片起首" title="玄秘塔碑">
+                    </figure>
+                    <h3>《玄秘塔碑》</h3>
+                    <p class="sf-meta">柳公权 · 唐 · 楷书</p>
+                    <details class="sf-detail">
+                        <summary>展开释文</summary>
+                        <p>「颜筋柳骨」里的柳骨。柳体瘦硬挺拔，横细竖粗、棱角分明，结字中宫收紧，是唐楷入门常临的一本。</p>
+                    </details>
+                </li>
+
+                <li class="sf-work" data-era="tang">
+                    <figure class="tp-figure">
+                        <img src="../images/hall/shufa/real-jiuchenggong-crop.jpg" width="600" height="450" alt="欧阳询《九成宫醴泉铭》墨拓本局部" title="九成宫">
+                    </figure>
+                    <h3>《九成宫醴泉铭》</h3>
+                    <p class="sf-meta">欧阳询 · 唐 · 楷书</p>
+                    <details class="sf-detail">
+                        <summary>展开释文</summary>
+                        <p>楷书入门的标准件。结体险峻、中宫收紧，看它如何把一个个字「立」在格子中间，一笔一画都交代得极清楚。</p>
+                    </details>
+                </li>
+
+                <li class="sf-work" data-era="tang">
+                    <figure class="tp-figure">
+                        <img src="../images/hall/shufa/real-zixu-crop.jpg" width="600" height="450" alt="怀素《自叙帖》局部，一行数字连写不断" title="自叙帖">
+                    </figure>
+                    <h3>《自叙帖》</h3>
+                    <p class="sf-meta">怀素 · 唐 · 草书</p>
+                    <details class="sf-detail">
+                        <summary>展开释文</summary>
+                        <p>狂草的代表。一行数字连写不断，先看整行的气如何贯下来，再看单字的转折从哪里过——这是「帖」的看法，不是「碑」的看法。</p>
+                    </details>
+                </li>
+
+                <li class="sf-work" data-era="jin">
+                    <figure class="tp-figure">
+                        <img src="../images/hall/shufa/real-moji-crop.jpg" width="600" height="450" alt="陆机《平复帖》，现存最早的名家墨迹" title="平复帖">
+                    </figure>
+                    <h3>《平复帖》</h3>
+                    <p class="sf-meta">陆机 · 西晋 · 章草</p>
+                    <details class="sf-detail">
+                        <summary>展开释文</summary>
+                        <p>现存最早的名家法书墨迹，写在麻纸上。碑是刻出来的，帖是写出来的——这一件离书写那一刻最近，笔尖的浓淡干湿全留着。</p>
+                    </details>
                 </li>
             </ul>
-        </div>
-    </div>
+        </section>
 
-    <!-- ================= 五、碑与帖 ================= -->
-    <div class="section">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">碑与帖：两种看法</h2>
-                <span class="rule"></span>
+        <!-- ================= 五、文房四宝 ================= -->
+        <section class="tp-section" id="wenfang" aria-labelledby="wenfang-title">
+            <div class="tp-section-head">
+                <div class="tp-heading">
+                    <span class="tp-index">伍</span>
+                    <div>
+                        <h2 id="wenfang-title">文房四宝</h2>
+                        <p class="tp-sub">笔 · 墨 · 纸 · 砚，一整套工具</p>
+                    </div>
+                </div>
+                <p class="tp-head-note">工具不是配角：笔的软硬、纸的生熟，直接决定这一笔怎么写。</p>
             </div>
 
-            <ul class="sf-posts">
-                <li class="sf-post">
-                    <div class="sf-post-pic"><img src="../images/hall/shufa/real-jiuchenggong-crop.jpg" alt="欧阳询《九成宫醴泉铭》墨拓本册页局部" onclick="showPic(this.src)"></div>
-                    <p class="sf-post-name">《九成宫醴泉铭》<em>唐 · 欧阳询</em></p>
-                    <p class="sf-post-text">楷书入门的标准件。结体险峻、中宫收紧，看它如何把一个个字「立」在格子中间，一笔一画都交代得极清楚。</p>
-                </li>
-                <li class="sf-post">
-                    <div class="sf-post-pic"><img src="../images/hall/shufa/real-zixu-crop.jpg" alt="怀素《自叙帖》局部，一行数字连写不断" onclick="showPic(this.src)"></div>
-                    <p class="sf-post-name">《自叙帖》<em>唐 · 怀素</em></p>
-                    <p class="sf-post-text">狂草的代表。一行数字连写不断，先看整行的气如何贯下来，再看单字的转折从哪里过——这是「帖」的看法。</p>
-                </li>
-                <li class="sf-post">
-                    <div class="sf-post-pic"><img src="../images/hall/shufa/real-moji-crop.jpg" alt="西晋陆机《平复帖》，现存最早的名家法书墨迹" onclick="showPic(this.src)"></div>
-                    <p class="sf-post-name">墨迹本<em>书写现场</em></p>
-                    <p class="sf-post-text">碑是刻出来的，帖是写出来的，墨迹本离书写那一刻最近：笔尖的浓淡、干湿、快慢，全留在纸上。</p>
-                </li>
-                <li class="sf-post">
-                    <div class="sf-post-pic"><img src="../images/hall/shufa/scene-lintie.jpg" alt="案头临帖：宣纸、字帖与毛笔" onclick="showPic(this.src)"></div>
-                    <p class="sf-post-name">临帖<em>案头</em></p>
-                    <p class="sf-post-text">碑看刀意，帖看墨痕。临碑要写出石头的硬，临帖要写出笔锋的软。案头一帖一砚，是学书最日常的样子。</p>
-                </li>
-            </ul>
-        </div>
-    </div>
+            <div class="tp-card-grid">
+                <article class="sf-wen-card">
+                    <figure class="sf-wen-pic sf-wen-pic--cut">
+                        <img src="../images/hall/shufa/cut-bi.png" width="1080" height="521" alt="明代紫檀管貂毫提笔，故宫博物院藏" title="笔">
+                    </figure>
+                    <span class="sf-wen-glyph" aria-hidden="true">笔</span>
+                    <h3>笔</h3>
+                    <p>湖笔产自浙江湖州。羊毫软、蓄墨多；狼毫硬、出锋利；兼毫最好上手。</p>
+                </article>
 
-    <!-- ================= 六、引语 ================= -->
-    <div class="sf-quote-band">
-        <div class="verse">
-            <p>笔落惊风雨，诗成泣鬼神。</p>
-            <span class="from">—— 杜甫《寄李十二白二十韵》</span>
-        </div>
-    </div>
+                <article class="sf-wen-card">
+                    <figure class="sf-wen-pic sf-wen-pic--cut">
+                        <img src="../images/hall/shufa/cut-mo.png" width="640" height="518" alt="明代程君房圆墨，故宫博物院藏" title="墨">
+                    </figure>
+                    <span class="sf-wen-glyph" aria-hidden="true">墨</span>
+                    <h3>墨</h3>
+                    <p>徽墨分松烟与油烟。松烟色冷、层次沉；油烟色暖、带光泽。今多用墨汁。</p>
+                </article>
 
-    <!-- ================= 七、文房四宝 ================= -->
-    <div class="section">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">笔墨纸砚：四件旧物</h2>
-                <span class="rule"></span>
+                <article class="sf-wen-card">
+                    <figure class="sf-wen-pic">
+                        <img src="../images/hall/shufa/real-zhi.jpg" width="1536" height="864" alt="泾县宣纸制作技艺：师徒二人抬帘捞纸" title="纸">
+                    </figure>
+                    <span class="sf-wen-glyph" aria-hidden="true">纸</span>
+                    <h3>纸</h3>
+                    <p>宣纸产自安徽泾县。生宣洇墨快，适合行草；熟宣加过矾不洇，适合小楷。</p>
+                </article>
+
+                <article class="sf-wen-card">
+                    <figure class="sf-wen-pic sf-wen-pic--fill">
+                        <img src="../images/hall/shufa/cut-yan.png" width="1736" height="1120" alt="清宫旧藏端石云龙九九砚" title="砚">
+                    </figure>
+                    <span class="sf-wen-glyph" aria-hidden="true">砚</span>
+                    <h3>砚</h3>
+                    <p>端砚与歙砚并称两大名砚。石质细而不滑，下墨快而匀，用后洗净晾干。</p>
+                </article>
             </div>
 
-            <ul class="sf-wen">
-                <li class="sf-wen-item">
-                    <div class="sf-wen-pic"><img src="../images/hall/shufa/real-bi.jpg" alt="明嘉靖紫檀管雕漆貂毫提笔，故宫博物院藏" onclick="showPic(this.src)"></div>
-                    <p class="sf-wen-name">笔</p>
-                    <p class="sf-wen-text">湖笔（浙江湖州）最有名。羊毫软、蓄墨多，适合篆隶与大字；狼毫硬、出锋利，适合楷书与行书；兼毫刚柔相济，最合初学。</p>
-                </li>
-                <li class="sf-wen-item">
-                    <div class="sf-wen-pic"><img src="../images/hall/shufa/real-mo.jpg" alt="明程君房蟠螭纹圆墨，故宫博物院藏" onclick="showPic(this.src)"></div>
-                    <p class="sf-wen-name">墨</p>
-                    <p class="sf-wen-text">徽墨（安徽徽州）以松烟或油烟制成。松烟色偏冷、层次沉，油烟色偏暖、有光泽。今天多用墨汁，写作品仍讲究研墨。</p>
-                </li>
-                <li class="sf-wen-item">
-                    <div class="sf-wen-pic"><img src="../images/hall/shufa/real-zhi.jpg" alt="泾县宣纸制作技艺：师徒二人抬帘捞纸" onclick="showPic(this.src)"></div>
-                    <p class="sf-wen-name">纸</p>
-                    <p class="sf-wen-text">宣纸产自安徽泾县。生宣洇墨快，写行草有意外之趣；熟宣加过矾不洇，适合写小楷与工笔。</p>
-                </li>
-                <li class="sf-wen-item">
-                    <div class="sf-wen-pic"><img src="../images/hall/shufa/real-yan.jpg" alt="清宫旧藏端石云龙九九砚，砚池与砚背石眼清晰" onclick="showPic(this.src)"></div>
-                    <p class="sf-wen-name">砚</p>
-                    <p class="sf-wen-text">端砚（广东肇庆）与歙砚（安徽歙县）并称两大名砚。石质细而不滑，磨墨快、下墨匀，用完要洗净晾干，不留宿墨。</p>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- ================= 八、入门三件事 ================= -->
-    <div class="section sf-end">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 class="sec-title">想学，从这三件事开始</h2>
-                <span class="rule"></span>
+            <div class="tp-disclaimer">
+                <span class="tp-info-mark">!</span>
+                <p>以上图片均为公版碑帖拓本与文物照片，用于说明书体与工具；拓本与墨迹原件在墨色、纸色上存在差异，具体以收藏机构公布的信息为准。</p>
             </div>
 
-            <ul class="sf-steps">
-                <li class="sf-step">
-                    <span class="sf-step-no">壹</span>
-                    <p class="sf-step-name">先选一本帖</p>
-                    <p class="sf-step-text">楷书从欧阳询《九成宫》或颜真卿《多宝塔碑》入手，隶书从《曹全碑》入手。选定一本就别中途换，一本写透胜过五本写半。</p>
-                </li>
-                <li class="sf-step">
-                    <span class="sf-step-no">贰</span>
-                    <p class="sf-step-name">练「永字八法」</p>
-                    <p class="sf-step-text">一个「永」字含着侧、勒、努、趯、策、掠、啄、磔八种笔法。把八法练顺，其余的字多半能通。</p>
-                </li>
-                <li class="sf-step">
-                    <span class="sf-step-no">叁</span>
-                    <p class="sf-step-name">先对临，再背临</p>
-                    <p class="sf-step-text">对临是把帖放在旁边照着写，求形似；背临是合上帖凭记忆写，求神似。每天二十个字，比周末写两百个字有用。</p>
-                </li>
+            <div class="tp-quote tp-quote-spaced">
+                <blockquote>「笔落惊风雨，诗成泣鬼神。」</blockquote>
+                <cite>—— 杜甫《寄李十二白二十韵》</cite>
+            </div>
+        </section>
+
+        <!-- ================= 上下篇翻页 ================= -->
+        <div class="sf-extend">
+            <ul class="dot-list">
+                <li><a href="../index.html#guocui">返回十粹图谱</a>，看另外九项国粹。</li>
+                <li>想细看墨色？<a href="#masters">名家名作</a>里的图点开就能放大。</li>
+                <li>想动手试试？到<a href="heritage.html">传承与体验</a>填一张体验报名表。</li>
+                <li>有话想说、发现错处，来信：12xxxxxx@qq.com。</li>
             </ul>
         </div>
-    </div>
+
+    </main>
 
     <!-- ================= 页脚 ================= -->
-    <div class="footer">
-        <div class="f-orn"></div>
-        <p>十大国粹数字展厅 · 书法专题 &nbsp;|&nbsp; 笔走龙蛇，墨染千秋</p>
+    <footer class="site-footer">
+        <div class="wrap clearfix">
+            <div class="foot-col">
+                <h4>华夏十粹</h4>
+                <p>一个介绍中国传统十大国粹的静态网站，用宣纸、墨色与朱砂，讲十种还在呼吸的文明。</p>
+            </div>
+            <div class="foot-col">
+                <h4>站内导航</h4>
+                <ul>
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="../index.html#guocui">十粹图谱（十项总览）</a></li>
+                    <li><a href="jingju.html">京剧详解</a></li>
+                    <li><a href="zhongyi.html">中医详解</a></li>
+                    <li><a href="chadao.html">茶道详解</a></li>
+                    <li><a href="heritage.html">传承与体验</a></li>
+                </ul>
+            </div>
+            <div class="foot-col last">
+                <h4>关于本站</h4>
+                <p>课程实践作品，页面内容用于传统文化科普，图片为公版碑帖拓本、文物照片或课程素材，不作史料依据。</p>
+                <p>技术说明：HTML + CSS + 原生 JavaScript，未使用任何第三方框架。</p>
+            </div>
+            <div class="foot-bottom">
+                © 2026 华夏十粹 · 中国传统十大国粹主题网站 · 课程实践作品
+            </div>
+        </div>
+    </footer>
+
+    <a class="tp-back-top" href="#top" aria-label="返回页面顶部">↑</a>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/topic.js"></script>
+    <script>
+        /* 名家名作：按朝代筛选（全部 / 晋 / 唐） */
+        (function () {
+            var chips = document.querySelectorAll(".sf-chip");
+            var works = document.querySelectorAll(".sf-work");
+
+            function sift(era) {
+                var i, w;
+                for (i = 0; i < chips.length; i++) {
+                    chips[i].className = (chips[i].getAttribute("data-era") === era) ? "sf-chip on" : "sf-chip";
+                }
+                for (i = 0; i < works.length; i++) {
+                    w = works[i];
+                    w.style.display = (era === "all" || w.getAttribute("data-era") === era) ? "" : "none";
+                }
+            }
+
+            for (var t = 0; t < chips.length; t++) {
+                chips[t].onclick = function () {
+                    sift(this.getAttribute("data-era"));
+                };
+            }
+        })();
+    </script>
+
+    <!-- ================= 看大图 ================= -->
+    <div class="sf-shade" id="sf-shade">
+        <img id="sf-shade-pic" src="" alt="">
+        <p>点击任意处关闭</p>
     </div>
 
-    <div class="to-top" id="toTop" onclick="goTop()">↑</div>
-    <div class="lightbox" id="lightbox" onclick="closePic()">
-        <img id="lightbox-img" src="" alt="">
-        <p class="lb-tip">点击任意位置关闭</p>
-    </div>
+    <script>
+        /* 名家、文房两节的图，点一下铺满全屏看细节 */
+        (function () {
+            var shade = document.getElementById("sf-shade");
+            var pic = document.getElementById("sf-shade-pic");
+            var imgs = document.querySelectorAll("#masters img, #wenfang img");
+            var i;
 
-    <script src="../js/hall.js"></script>
+            for (i = 0; i < imgs.length; i++) {
+                imgs[i].onclick = function () {
+                    pic.src = this.getAttribute("src");
+                    pic.alt = this.getAttribute("alt") || "";
+                    shade.className = "sf-shade on";
+                };
+            }
+
+            shade.onclick = function () {
+                shade.className = "sf-shade";
+                pic.src = "";
+            };
+        })();
+    </script>
 </body>
 
 </html>
