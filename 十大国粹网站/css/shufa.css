@@ -1,0 +1,968 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   书法专题页 · shufa.css
+   一个页面只用一个文件：原来 topic.css 里本页用到的那部分 + hall-shufa.css 全部合并。
+   写法只用课上学的：选择器、盒模型、float、display:flex、relative/absolute/fixed、
+   transition / transform。不用 CSS 变量、不用 Grid、不用渐变、不用关键帧动画、
+   不用媒体查询，颜色和尺寸都直接写数值。
+   配色：墨 #2a2521 / 宣纸 #fbf7ee / 朱砂 #9e2b25 / 本页主色 #8c3a2e
+   ========================================================================== */
+
+/* ---------- 1. 页面底色与版心 ---------- */
+body.page-shufa {
+    background-color: #f4ece0;
+}
+
+.topic-main {
+    padding-top: 22px;
+}
+
+/* ---------- 2. 面包屑 ---------- */
+.tp-crumb {
+    margin-bottom: 14px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8b6b3d;
+}
+
+.tp-crumb a {
+    color: #8b6b3d;
+}
+
+.tp-crumb a:hover {
+    color: #9e2b25;
+}
+
+.tp-crumb .sep {
+    margin: 0 7px;
+    color: #c9a76a;
+}
+
+.tp-crumb .current {
+    color: #4a423a;
+}
+
+/* ---------- 3. 卷首 ---------- */
+.tp-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 500px;
+    overflow: hidden;
+    border: 1px solid #d9cbb2;
+    background-color: #2a2521;
+}
+
+/* 背景图铺满整块，用 absolute 定位压在下面 */
+.tp-hero-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.03);
+}
+
+.shufa-hero-bg {
+    background-image: url("../images/shufa.jpg");
+}
+
+/* 压暗一层的蒙版：原来用渐变，这里改成一层半透明纯色 */
+.tp-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(28, 24, 20, .58);
+}
+
+.tp-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 680px;
+    max-width: 100%;
+    padding: 54px 56px 50px;
+    color: #fbf7ee;
+}
+
+.tp-kicker {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #e0c38b;
+}
+
+.tp-hero h1 {
+    margin: 12px 0 8px;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 8px;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, .35);
+}
+
+.tp-hero h1 span {
+    display: block;
+}
+
+/* 本页：大的「书法」+ 小的「心画无声」 */
+.page-shufa .tp-hero h1 span:first-child {
+    font-size: 72px;
+    letter-spacing: 16px;
+}
+
+.page-shufa .tp-hero h1 span + span {
+    margin-top: 6px;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 10px;
+    color: #ead8b7;
+}
+
+.tp-hero-sub {
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: #ead8b7;
+}
+
+.tp-hero-en {
+    margin-top: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c9a76a;
+}
+
+.tp-hero-desc {
+    width: 540px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.95;
+    color: #ddd2c1;
+    text-indent: 2em;
+}
+
+/* 两个小标签：flex 横排，用外边距当间隔 */
+.tp-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.tp-hero-meta span {
+    margin: 0 10px 10px 0;
+    padding: 4px 12px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #f0e5d2;
+    border: 1px solid rgba(201, 167, 106, .55);
+    background-color: rgba(42, 37, 33, .28);
+}
+
+.tp-hero .tp-btn {
+    margin-top: 26px;
+    background-color: #9e2b25;
+    border: 1px solid #c9a76a;
+}
+
+.tp-hero .tp-btn:hover {
+    background-color: #fbf7ee;
+    color: #2a2521;
+    border-color: #fbf7ee;
+}
+
+/* 右侧竖排题字 */
+.tp-vertical {
+    position: absolute;
+    z-index: 2;
+    right: 36px;
+    top: 50%;
+    transform: translateY(-54%);
+    padding-right: 15px;
+    writing-mode: vertical-rl;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 20px;
+    letter-spacing: 9px;
+    color: rgba(251, 247, 238, .84);
+    border-right: 1px solid rgba(201, 167, 106, .55);
+}
+
+/* 右下角印章 */
+.tp-hero-seal {
+    position: absolute;
+    z-index: 2;
+    right: 54px;
+    bottom: 42px;
+    width: 52px;
+    height: 52px;
+    line-height: 52px;
+    text-align: center;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 28px;
+    color: #fbf7ee;
+    background-color: #9e2b25;
+    border: 2px solid rgba(251, 247, 238, .65);
+    box-shadow: 0 0 0 3px rgba(158, 43, 37, .35);
+    transform: rotate(-4deg);
+}
+
+/* ---------- 4. 本页目录（五格平分，flex） ---------- */
+.tp-section-nav {
+    margin: 24px 0 40px;
+    background-color: rgba(251, 247, 238, .97);
+    border: 1px solid #d9cbb2;
+    box-shadow: 0 5px 14px rgba(42, 37, 33, .08);
+}
+
+.tp-section-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.tp-section-nav li {
+    flex: 1;
+}
+
+.tp-section-nav a {
+    display: block;
+    padding: 12px 8px 10px;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #4a423a;
+    border-bottom: 3px solid transparent;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.tp-section-nav a:link,
+.tp-section-nav a:visited {
+    color: #4a423a;
+}
+
+.tp-section-nav a:hover,
+.tp-section-nav a.active {
+    text-decoration: none;
+    color: #9e2b25;
+    background-color: #f7f0e2;
+    border-bottom-color: #9e2b25;
+}
+
+/* ---------- 5. 板块与标题 ---------- */
+.tp-section {
+    margin-bottom: 60px;
+}
+
+.tp-section-head {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #d9cbb2;
+}
+
+/* 标题下那截短红线 */
+.tp-section-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 92px;
+    height: 3px;
+    background-color: #9e2b25;
+}
+
+.tp-heading {
+    display: flex;
+    align-items: center;
+}
+
+.tp-index {
+    width: 42px;
+    height: 42px;
+    line-height: 40px;
+    margin-right: 15px;
+    text-align: center;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 19px;
+    color: #9e2b25;
+    border: 1px solid #c9a76a;
+    background-color: #fbf7ee;
+}
+
+.tp-section-head h2 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    line-height: 1.35;
+    color: #2a2521;
+}
+
+.tp-section-head .tp-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8b6b3d;
+}
+
+.tp-head-note {
+    max-width: 390px;
+    padding-bottom: 3px;
+    text-align: right;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #6b2a21;
+}
+
+/* 首段提要 */
+.tp-lead {
+    margin-bottom: 18px;
+    padding: 17px 22px;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 18px;
+    line-height: 1.95;
+    color: #3a3530;
+    background-color: #fbf7ee;
+    border-left: 4px solid #8c3a2e;
+    box-shadow: 0 2px 7px rgba(42, 37, 33, .05);
+}
+
+.tp-prose p {
+    margin-bottom: 13px;
+    text-indent: 2em;
+    font-size: 14px;
+    line-height: 1.95;
+    color: #4a423a;
+}
+
+.tp-prose strong {
+    color: #2a2521;
+}
+
+/* 左文右图：浮动两栏，父元素清浮动 */
+.tp-grid-two {
+    overflow: hidden;
+}
+
+.tp-grid-two .tp-prose {
+    float: left;
+    width: 64%;
+}
+
+.tp-grid-two .tp-figure {
+    float: right;
+    width: 34%;
+}
+
+/* ---------- 6. 图片装裱 ---------- */
+.tp-figure {
+    margin: 0;
+    padding: 9px;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    box-shadow: 0 5px 15px rgba(42, 37, 33, .10);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.tp-figure:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(42, 37, 33, .16);
+}
+
+.tp-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(.92);
+}
+
+.tp-figure figcaption {
+    padding: 9px 6px 3px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    color: #8b6b3d;
+}
+
+.tp-figure-seal {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 5px;
+    color: #9e2b25;
+    border: 1px solid #9e2b25;
+    font-family: "KaiTi", "STKaiti", serif;
+}
+
+/* 本页：悬笔图不装裱，直接落在纸上 */
+.page-shufa .tp-figure-ink {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+}
+
+.page-shufa .tp-figure-ink:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.page-shufa .tp-figure-ink img {
+    width: auto;
+    max-height: 430px;
+    margin: 0 auto;
+    filter: none;
+}
+
+.page-shufa .tp-figure-ink figcaption {
+    padding-top: 6px;
+}
+
+/* ---------- 7. 第一屏的关键词条 ---------- */
+.tp-principle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 20px;
+    padding: 18px 22px;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+}
+
+.tp-principle strong {
+    margin-right: 6px;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #2a2521;
+}
+
+.tp-principle span {
+    margin: 0 10px 6px 0;
+    padding: 3px 12px;
+    font-size: 13px;
+    color: #6b2a21;
+    background-color: #f6ece4;
+    border: 1px solid #d8b6a8;
+}
+
+.tp-principle .tp-principle-other {
+    margin-left: 18px;
+    margin-right: 0;
+    padding: 0;
+    color: #2a2521;
+    background: none;
+    border: 0;
+}
+
+/* ---------- 8. 三千年书脉：中轴左右交替 ---------- */
+.sf-flow {
+    position: relative;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 中轴一条极淡的竖线 */
+.sf-flow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background-color: rgba(140, 58, 46, .22);
+}
+
+.sf-node {
+    position: relative;
+    padding: 18px 0;
+}
+
+/* 圆点：空心朱圈，悬停填实 */
+.sf-dot {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background-color: #fbf7ee;
+    border: 2px solid #9e2b25;
+    box-shadow: 0 0 0 4px #f4ece0;
+    transition: background-color .3s ease, transform .3s ease;
+}
+
+.sf-node:hover .sf-dot {
+    background-color: #9e2b25;
+    transform: scale(1.15);
+}
+
+.sf-side {
+    width: 50%;
+}
+
+.sf-side--left {
+    padding-right: 46px;
+}
+
+.sf-side--right {
+    margin-left: 50%;
+    padding-left: 46px;
+}
+
+.sf-side--left .sf-item {
+    margin-left: auto;
+}
+
+.sf-item {
+    max-width: 570px;
+}
+
+.sf-info h3 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2a2521;
+}
+
+.sf-info h3 span {
+    margin-left: 8px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #9c8b74;
+}
+
+.sf-item p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.95;
+    color: #5a5045;
+    text-align: justify;
+}
+
+/* ---------- 9. 五体：五张卡并排（flex 平分） ---------- */
+.sf-five {
+    display: flex;
+}
+
+.sf-type-card {
+    position: relative;
+    flex: 1;
+    margin-right: 15px;
+    overflow: hidden;
+    background-color: #fbf7ee;
+    border: 1px solid #ddd0b8;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.sf-type-card:last-child {
+    margin-right: 0;
+}
+
+.sf-type-card:hover {
+    transform: translateY(-5px);
+    border-color: #d8b6a8;
+    box-shadow: 0 10px 20px rgba(42, 37, 33, .13);
+}
+
+.sf-type-pic {
+    margin: 0;
+    height: 214px;
+    overflow: hidden;
+}
+
+.sf-type-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(.92);
+    transition: transform .5s ease;
+}
+
+.sf-type-card:hover .sf-type-pic img {
+    transform: scale(1.05);
+}
+
+.sf-type-body {
+    padding: 14px 15px 18px;
+}
+
+.sf-type-body h3 {
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: #2a2521;
+}
+
+.sf-type-body h3 span {
+    margin-left: 6px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #8c3a2e;
+}
+
+.sf-type-body p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #6b6258;
+}
+
+.sf-type-tag {
+    display: inline-block;
+    margin: 10px 4px 0 0;
+    padding: 1px 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #6b2a21;
+    background-color: #f6ece4;
+    border: 1px solid #d8b6a8;
+}
+
+/* ---------- 10. 名家名作：筛选条 + 三列 ---------- */
+.sf-filter {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px dotted #ddd0b8;
+}
+
+.sf-chip {
+    margin-right: 8px;
+    padding: 6px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #4a423a;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    cursor: pointer;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+}
+
+.sf-chip:hover {
+    color: #8c3a2e;
+    border-color: #d8b6a8;
+}
+
+.sf-chip.on {
+    color: #fbf7ee;
+    background-color: #8c3a2e;
+    border-color: #8c3a2e;
+}
+
+/* 三列：每格宽 1/3，左右用内边距留缝（外面用负外边距抵掉） */
+.sf-works {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -12px;
+    padding: 0;
+    list-style: none;
+}
+
+.sf-work {
+    width: 33.333%;
+    margin-bottom: 24px;
+    padding: 0 12px;
+}
+
+.sf-work .tp-figure {
+    margin: 0;
+}
+
+.sf-work h3 {
+    margin-top: 12px;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #2a2521;
+}
+
+.sf-meta {
+    margin-top: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8b6b3d;
+}
+
+.sf-detail {
+    margin-top: 8px;
+}
+
+.sf-detail summary {
+    list-style: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #6b2a21;
+    cursor: pointer;
+    transition: color .25s ease;
+}
+
+.sf-detail summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 伪元素做加减号 */
+.sf-detail summary::before {
+    content: "＋ ";
+    color: #8c3a2e;
+}
+
+.sf-detail[open] summary::before {
+    content: "－ ";
+}
+
+.sf-detail summary:hover {
+    color: #8c3a2e;
+}
+
+.sf-detail p {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.85;
+    color: #6b6258;
+    text-align: justify;
+}
+
+/* ---------- 11. 文房四宝：四张文物卡 ---------- */
+.tp-card-grid {
+    display: flex;
+}
+
+.sf-wen-card {
+    position: relative;
+    flex: 1;
+    margin-right: 16px;
+    padding-bottom: 18px;
+    overflow: hidden;
+    background-color: #fbf7ee;
+    border: 1px solid #ddd0b8;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.sf-wen-card:last-child {
+    margin-right: 0;
+}
+
+.sf-wen-card:hover {
+    transform: translateY(-4px);
+    border-color: #d8b6a8;
+    box-shadow: 0 10px 20px rgba(42, 37, 33, .12);
+}
+
+.sf-wen-pic {
+    margin: 0;
+    height: 176px;
+    overflow: hidden;
+    background-color: #fbf7ee;
+}
+
+.sf-wen-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: saturate(.92);
+    transition: transform .5s ease;
+}
+
+.sf-wen-card:hover .sf-wen-pic img {
+    transform: scale(1.04);
+}
+
+.sf-wen-pic--scene img {
+    object-fit: cover;
+}
+
+.sf-wen-card h3 {
+    margin: 13px 18px 0;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #2a2521;
+}
+
+.sf-wen-card p {
+    margin: 6px 18px 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #6b6258;
+}
+
+/* ---------- 12. 提示条与引语 ---------- */
+.tp-disclaimer {
+    overflow: hidden;
+    margin-top: 18px;
+    padding: 13px 18px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #6b6258;
+    background-color: #f7f0e2;
+    border: 1px dashed #d9cbb2;
+}
+
+.tp-disclaimer .tp-info-mark {
+    float: left;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    margin-right: 12px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #fbf7ee;
+    background-color: #8c3a2e;
+    border-radius: 50%;
+}
+
+.tp-quote {
+    position: relative;
+    margin: 8px 0 0;
+    padding: 30px 38px 26px;
+    color: #e8ddc8;
+    background-color: #2a2521;
+    border-left: 6px solid #9e2b25;
+    overflow: hidden;
+}
+
+/* 右下角那个大引号，用伪元素 */
+.tp-quote::after {
+    content: "“";
+    position: absolute;
+    right: 24px;
+    top: -34px;
+    font-family: Georgia, serif;
+    font-size: 150px;
+    color: rgba(201, 167, 106, .12);
+}
+
+.tp-quote blockquote,
+.tp-quote > p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-size: 20px;
+    line-height: 1.9;
+    letter-spacing: 2px;
+}
+
+.tp-quote-spaced {
+    margin-top: 28px;
+}
+
+.tp-quote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: right;
+    color: #c9a76a;
+}
+
+/* ---------- 13. 页尾链接条 ---------- */
+.sf-extend {
+    margin-top: 48px;
+    padding-top: 26px;
+    border-top: 1px dotted #ddd0b8;
+}
+
+.sf-extend .dot-list li {
+    padding: 11px 0 11px 18px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.sf-extend .dot-list a {
+    color: #8c3a2e;
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease;
+}
+
+.sf-extend .dot-list a:hover {
+    text-decoration: none;
+    border-bottom-color: #8c3a2e;
+}
+
+/* ---------- 14. 点图看大图（全屏遮罩） ---------- */
+.sf-shade {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(24, 19, 14, .9);
+}
+
+.sf-shade.on {
+    display: flex;
+}
+
+.sf-shade img {
+    max-width: 86%;
+    max-height: 82%;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+}
+
+.sf-shade p {
+    position: absolute;
+    left: 0;
+    bottom: 24px;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #d9cbb2;
+}
+
+/* ---------- 15. 返回顶部 ---------- */
+.tp-back-top {
+    position: fixed;
+    right: 26px;
+    bottom: 30px;
+    z-index: 45;
+    width: 44px;
+    height: 44px;
+    line-height: 42px;
+    text-align: center;
+    font-family: "SimSun", serif;
+    font-size: 20px;
+    color: #f4ece0;
+    background-color: rgba(42, 37, 33, .88);
+    border: 1px solid #c9a76a;
+    box-shadow: 0 4px 12px rgba(42, 37, 33, .22);
+}
+
+.tp-back-top:link,
+.tp-back-top:visited {
+    color: #f4ece0;
+}
+
+.tp-back-top:hover {
+    color: #fbf7ee;
+    background-color: #9e2b25;
+    text-decoration: none;
+}
