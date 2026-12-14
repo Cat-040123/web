@@ -45,9 +45,9 @@ body {
     /* 导航改成 fixed 固定顶栏，正文要空出它的高度，否则会被盖住 */
     padding-top: 59px;
     font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-    color: #2a2521;
+    color: #241f19;
     line-height: 1.9;
-    background: #f4ece0;
+    background: #f4efe2 url("../images/hall/paper-beige-lite.jpg") center top / cover no-repeat fixed;
 }
 
 .wrap {
@@ -63,7 +63,7 @@ body {
     z-index: 300;
     width: 100%;
     height: 58px;
-    background: #fbf7ee;
+    background: #f7f2e6;
     border-bottom: 1px solid rgba(120, 100, 70, 0.14);
 }
 
@@ -79,11 +79,11 @@ body {
     line-height: 32px;
     font-size: 17px;
     letter-spacing: 4px;
-    color: #3a3530;
+    color: #3b332a;
 }
 
 .nav-logo span {
-    color: #9e2b25;
+    color: #b7362f;
 }
 
 .nav-menu {
@@ -103,12 +103,12 @@ body {
     line-height: 34px;
     font-size: 16px;
     letter-spacing: 1.5px;
-    color: #3a3530;
+    color: #3f372e;
     transition: color 0.25s, background 0.25s;
 }
 
 .nav-menu a:hover {
-    color: #9e2b25;
+    color: #b7362f;
 }
 
 .nav-menu a.active {
@@ -154,7 +154,7 @@ body {
     font-size: 21px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: #2a2521;
+    color: #2a231b;
 }
 
 /* 标题前的小菱形（金线描边 + 内点） */
@@ -195,7 +195,7 @@ body {
 .text {
     font-size: 15px;
     line-height: 2.15;
-    color: #4a423a;
+    color: #4a4138;
     letter-spacing: 0.6px;
     text-align: justify;
 }
@@ -292,7 +292,7 @@ body {
     font-size: 16px;
     line-height: 2.2;
     letter-spacing: 0.6px;
-    color: #4a423a;
+    color: #4a4138;
     text-align: justify;
     text-indent: 2em;
 }
@@ -304,12 +304,12 @@ body {
 /* 首段当导语：不加缩进，字号略大 */
 .prose .lead {
     font-size: 17.5px;
-    color: #2a2521;
+    color: #2f2820;
     text-indent: 0;
 }
 
 .prose strong {
-    color: #2a2521;
+    color: #2a231b;
     font-weight: 600;
 }
 
@@ -327,7 +327,7 @@ body {
     font-size: 21px;
     line-height: 2;
     letter-spacing: 4px;
-    color: #2a2521;
+    color: #2a231b;
 }
 
 .verse .from {
@@ -364,7 +364,7 @@ body {
     height: 8px;
     background: #9e2b25;
     border-radius: 50%;
-    box-shadow: 0 0 0 3px rgba(158, 43, 37, 0.12);
+    box-shadow: 0 0 0 3px rgba(183, 54, 47, 0.12);
 }
 
 .chrono .year {
@@ -372,7 +372,7 @@ body {
     margin-bottom: 4px;
     font-size: 17px;
     letter-spacing: 3px;
-    color: #2a2521;
+    color: #241f19;
 }
 
 .chrono p {
@@ -413,6 +413,6 @@ body {
 .check-list p {
     font-size: 15px;
     line-height: 2.05;
-    color: #4a423a;
+    color: #4a4138;
     text-align: justify;
 }

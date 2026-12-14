@@ -54,7 +54,7 @@
     margin-top: 22px;
     font-size: 26px;
     letter-spacing: 8px;
-    color: #3a3530;
+    color: #3b332a;
 }
 
 /* 远山：透明底水墨图，铺满整条底边，靠 opacity 压淡 */
@@ -116,7 +116,7 @@
     position: relative;
     height: 178px;
     border-radius: 10px;
-    background: #f4ecdc;
+    background: #efe8d9;
     overflow: hidden;
     transition: box-shadow 0.35s, background 0.35s;
 }
@@ -134,7 +134,7 @@
 }
 
 .vase-card:hover {
-    background: #fbf7ee;
+    background: #f7f2e6;
     box-shadow: 0 12px 26px rgba(92, 74, 48, 0.16);
 }
 
@@ -145,7 +145,7 @@
 
 /* 不同窑口的卡片底色 */
 .tint-blue {
-    background: #efe9db;
+    background: #e5edf0;
 }
 
 .tint-warm {
@@ -156,7 +156,7 @@
     margin-top: 14px;
     font-size: 19px;
     letter-spacing: 4px;
-    color: #2a2521;
+    color: #2f2820;
 }
 
 /* 窑口下面一行小字，写明这件实物叫什么 */
@@ -204,7 +204,7 @@
     padding: 7px;
     border: 1px solid #cbbc9b;
     border-radius: 2px;
-    background: #fffdf7;
+    background: rgba(252, 249, 240, 0.92);
     overflow: hidden;
 }
 
@@ -241,14 +241,14 @@
 
 /* 半透明青蓝色，透出底层宣纸纹理 */
 .band-blue {
-    background: #f6efe0;
+    background: rgba(203, 223, 228, 0.62);
 }
 
 .dragon-frame {
     padding: 6px;
-    border: 1px solid #d9cbb2;
+    border: 1px solid #b3c6c7;
     border-radius: 2px;
-    background: #fbf7ee;
+    background: rgba(252, 251, 245, 0.72);
 }
 
 .dragon-frame img {
@@ -264,7 +264,7 @@
     font-size: 14.5px;
     line-height: 2.05;
     letter-spacing: 0.6px;
-    color: #5c5145;
+    color: #4c5760;
     text-align: justify;
 }
 
@@ -277,7 +277,7 @@
 .step-panel {
     padding: 24px 26px 20px;
     border-radius: 10px;
-    background: rgba(251, 247, 238, 0.78);
+    background: rgba(250, 246, 236, 0.6);
 }
 
 .step-list {
@@ -299,7 +299,7 @@
     right: -8px;
     top: 48px;
     font-size: 17px;
-    color: #bfa573;
+    color: #93a9ae;
 }
 
 .step-item:last-child::after {
@@ -325,12 +325,12 @@
     margin-top: 12px;
     font-size: 17px;
     letter-spacing: 4px;
-    color: #2a2521;
+    color: #2f2820;
 }
 
 /* ---------- 6. 传世珍品赏析 ---------- */
 .band-mist {
-    background: #efe6d5;
+    background: rgba(221, 232, 234, 0.86);
 }
 
 .gallery {
@@ -384,7 +384,7 @@
     height: 300px;
     margin-bottom: 18px;
     border-radius: 8px;
-    background: #fffdf7;
+    background: rgba(250, 248, 242, 0.72);
 }
 
 .gallery-pic img {
@@ -407,7 +407,7 @@
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #2a2521;
+    color: #2b241c;
 }
 
 .gallery-item p {
