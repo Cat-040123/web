@@ -1,6 +1,6 @@
 /* 首页轮播：只换类名，靠 CSS 决定显示哪一屏（约 20 行） */
 var nowSlide = 1;
-var totalSlide = 5;
+var totalSlide = 11;
 
 function showSlide(k) {
     for (var i = 1; i <= totalSlide; i++) {
@@ -20,7 +20,7 @@ function prevSlide() {
     showSlide(nowSlide === 1 ? totalSlide : nowSlide - 1);
 }
 
-/* 五屏只在首页存在，其它页面不启动定时器 */
+/* 十一屏（品牌首屏 + 十种国粹）只在首页存在，其它页面不启动定时器 */
 if (document.getElementById("s1")) {
     setInterval(nextSlide, 5000);
 }

@@ -220,3 +220,27 @@
 .img-link:hover img {
     opacity: 0.85;
 }
+
+/* ---------- 4. 十个冷知识：五列两行（.ten 只出现在首页，不影响其它页的 .feature） ---------- */
+.feature-list.ten .feature {
+    width: 18.4%;
+    margin: 0 .8% 20px;
+}
+
+/* 第 5 的倍数不留右边距，右边缘与版心对齐 */
+.feature-list.ten .feature:nth-child(5n) {
+    margin-right: 0;
+}
+
+.feature-list.ten .feature.last {
+    margin-right: 0;
+}
+
+/* 标题一行、说明最多五行，各留固定高度，两张卡片的底边才齐 */
+.feature-list.ten .feature-text h3 {
+    min-height: 29px;
+}
+
+.feature-list.ten .feature-text p {
+    min-height: 108px;
+}
