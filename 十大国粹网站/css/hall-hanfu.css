@@ -20,7 +20,7 @@
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 12px;
-    color: #1f1a14;
+    color: #2a2521;
 }
 
 /* 标题右侧的圆形篆印：单行文字靠行高垂直居中 */
@@ -47,7 +47,7 @@
     margin-top: 16px;
     font-size: 24px;
     letter-spacing: 9px;
-    color: #4a3f33;
+    color: #4a423a;
 }
 
 /* ---------- 2. 汉服起源 ---------- */
@@ -67,7 +67,7 @@
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: #2a231b;
+    color: #2a2521;
 }
 
 .panel-title.light {
@@ -140,14 +140,9 @@
 }
 
 /* ---------- 3. 朱红段落 ---------- */
-/* 红纸当底图铺满整段，四角再压一圈暗影 */
+/* 朱砂整段：与全站印章同一个红，不用底图 */
 .band-red {
-    background-color: #a63d37;
-    background-image: url("../images/hall/paper-red.jpg");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    box-shadow: inset 0 0 160px rgba(92, 22, 18, 0.28);
+    background-color: #9e2b25;
 }
 
 .style-sec {
@@ -159,7 +154,7 @@
     padding: 22px 26px 26px;
     border: 1px solid rgba(255, 245, 235, 0.22);
     border-radius: 12px;
-    background: rgba(252, 232, 220, 0.2);
+    background: rgba(251, 247, 238, 0.1);
     box-shadow: 0 18px 40px rgba(80, 20, 18, 0.16);
 }
 
@@ -179,7 +174,7 @@
 .style-card {
     padding: 12px 12px 8px;
     border-radius: 8px;
-    background: #f8f0df;
+    background: #fbf7ee;
     transition: transform 0.35s, box-shadow 0.35s;
 }
 
@@ -203,7 +198,7 @@
     margin-top: 8px;
     font-size: 14px;
     letter-spacing: 1.5px;
-    color: #4a3b2c;
+    color: #4a423a;
 }
 
 .style-label span {
@@ -271,7 +266,7 @@
 .ritual-panel {
     padding: 34px 40px 38px;
     border-radius: 12px;
-    background: rgba(250, 244, 232, 0.94);
+    background: #fbf7ee;
     box-shadow: 0 18px 44px rgba(80, 20, 18, 0.22);
 }
 
@@ -283,7 +278,7 @@
     font-size: 30px;
     font-weight: 700;
     letter-spacing: 7px;
-    color: #2a231b;
+    color: #2a2521;
 }
 
 /* 末字后多出 7px 字距，左侧补同样的量才是真的居中 */
@@ -319,7 +314,7 @@
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #2b241c;
+    color: #2a2521;
 }
 
 .ritual-col h3::before {
@@ -330,7 +325,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #b7362f;
+    background: #9e2b25;
 }
 
 .ritual-col p {
@@ -373,7 +368,7 @@
     padding: 9px;
     border: 1px solid rgba(150, 118, 78, 0.24);
     border-radius: 4px;
-    background: #f8f3e8;
+    background: #fbf7ee;
     box-shadow: 0 10px 24px rgba(120, 95, 60, 0.07);
     transition: transform 0.35s, box-shadow 0.35s;
 }
@@ -403,7 +398,7 @@
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #2a231b;
+    color: #2a2521;
 }
 
 .relic-name em {
@@ -411,7 +406,7 @@
     font-size: 12px;
     font-style: normal;
     letter-spacing: 1px;
-    color: #a8453f;
+    color: #9e2b25;
 }
 
 /* 收藏地最长会占两行，留足两行高度，四件正文才能对齐 */

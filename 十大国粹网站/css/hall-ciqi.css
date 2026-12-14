@@ -31,7 +31,7 @@
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: 8px;
-    color: #1e1a15;
+    color: #2a2521;
 }
 
 /* 标题右侧的小红印：两个字用 br 换行竖排 */
@@ -41,7 +41,7 @@
     width: 28px;
     margin: 18px 0 0 20px;
     padding: 7px 0;
-    background: #b7362f;
+    background: #9e2b25;
     color: #fff;
     font-size: 12px;
     line-height: 1.3;
@@ -54,7 +54,7 @@
     margin-top: 22px;
     font-size: 26px;
     letter-spacing: 8px;
-    color: #3b332a;
+    color: #3a3530;
 }
 
 /* 远山：透明底水墨图，铺满整条底边，靠 opacity 压淡 */
@@ -116,7 +116,7 @@
     position: relative;
     height: 178px;
     border-radius: 10px;
-    background: #efe8d9;
+    background: #f4ecdc;
     overflow: hidden;
     transition: box-shadow 0.35s, background 0.35s;
 }
@@ -134,7 +134,7 @@
 }
 
 .vase-card:hover {
-    background: #f7f2e6;
+    background: #fbf7ee;
     box-shadow: 0 12px 26px rgba(92, 74, 48, 0.16);
 }
 
@@ -145,7 +145,7 @@
 
 /* 不同窑口的卡片底色 */
 .tint-blue {
-    background: #e5edf0;
+    background: #efe9db;
 }
 
 .tint-warm {
@@ -156,7 +156,7 @@
     margin-top: 14px;
     font-size: 19px;
     letter-spacing: 4px;
-    color: #2f2820;
+    color: #2a2521;
 }
 
 /* 窑口下面一行小字，写明这件实物叫什么 */
@@ -204,7 +204,7 @@
     padding: 7px;
     border: 1px solid #cbbc9b;
     border-radius: 2px;
-    background: rgba(252, 249, 240, 0.92);
+    background: #fffdf7;
     overflow: hidden;
 }
 
@@ -241,14 +241,14 @@
 
 /* 半透明青蓝色，透出底层宣纸纹理 */
 .band-blue {
-    background: rgba(203, 223, 228, 0.62);
+    background: #f6efe0;
 }
 
 .dragon-frame {
     padding: 6px;
-    border: 1px solid #b3c6c7;
+    border: 1px solid #d9cbb2;
     border-radius: 2px;
-    background: rgba(252, 251, 245, 0.72);
+    background: #fbf7ee;
 }
 
 .dragon-frame img {
@@ -264,7 +264,7 @@
     font-size: 14.5px;
     line-height: 2.05;
     letter-spacing: 0.6px;
-    color: #4c5760;
+    color: #5c5145;
     text-align: justify;
 }
 
@@ -277,7 +277,7 @@
 .step-panel {
     padding: 24px 26px 20px;
     border-radius: 10px;
-    background: rgba(250, 246, 236, 0.6);
+    background: rgba(251, 247, 238, 0.78);
 }
 
 .step-list {
@@ -299,7 +299,7 @@
     right: -8px;
     top: 48px;
     font-size: 17px;
-    color: #93a9ae;
+    color: #bfa573;
 }
 
 .step-item:last-child::after {
@@ -325,12 +325,12 @@
     margin-top: 12px;
     font-size: 17px;
     letter-spacing: 4px;
-    color: #2f2820;
+    color: #2a2521;
 }
 
 /* ---------- 6. 传世珍品赏析 ---------- */
 .band-mist {
-    background: rgba(221, 232, 234, 0.86);
+    background: #efe6d5;
 }
 
 .gallery {
@@ -344,7 +344,7 @@
     font-size: 30px;
     font-weight: 700;
     letter-spacing: 8px;
-    color: #241f19;
+    color: #2a2521;
 }
 
 /* 标题两侧各一道 130px 的短金线，留出 53% 的缺口不压字 */
@@ -384,7 +384,7 @@
     height: 300px;
     margin-bottom: 18px;
     border-radius: 8px;
-    background: rgba(250, 248, 242, 0.72);
+    background: #fffdf7;
 }
 
 .gallery-pic img {
@@ -407,7 +407,7 @@
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #2b241c;
+    color: #2a2521;
 }
 
 .gallery-item p {

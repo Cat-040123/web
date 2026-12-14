@@ -59,14 +59,14 @@
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 8px;
-    color: #1d1913;
+    color: #2a2521;
 }
 
 .wq-frame p {
     margin-top: 20px;
     font-size: 25px;
     letter-spacing: 7px;
-    color: #3a322a;
+    color: #3a3530;
 }
 
 /* 右侧术语卡片 */
@@ -79,7 +79,7 @@
 .term-card {
     padding: 22px 24px 20px;
     border: 1px solid #e2d6bd;
-    background: rgba(250, 246, 236, 0.94);
+    background: #fbf7ee;
     box-shadow: 0 16px 36px rgba(92, 70, 40, 0.12);
 }
 
@@ -90,7 +90,7 @@
     font-size: 20px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: #2a231b;
+    color: #2a2521;
 }
 
 .term-card h2 i {
@@ -124,7 +124,7 @@
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #241f19;
+    color: #2a2521;
 }
 
 .term-item strong {
@@ -143,13 +143,9 @@
     text-align: left;
 }
 
-/* ---------- 2. 牛皮纸段落 ---------- */
+/* ---------- 2. 暖纸段落（原来铺牛皮纸，改成全站同一张宣纸色） ---------- */
 .band-kraft {
-    background-color: #c8b18d;
-    background-image: url("../images/hall/paper-kraft.jpg");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-color: #f6efe0;
 }
 
 .origin-sec {
@@ -182,7 +178,7 @@
     font-size: 30px;
     font-weight: 700;
     letter-spacing: 5px;
-    color: #2a231b;
+    color: #2a2521;
 }
 
 .wq-h2::after {
@@ -200,7 +196,7 @@
     font-size: 24px;
     font-weight: 700;
     letter-spacing: 4px;
-    color: #2a231b;
+    color: #2a2521;
 }
 
 /* 棋谱书影：浮在正文右侧，文字自然绕排 */
@@ -219,7 +215,7 @@
     margin-bottom: 14px;
     font-size: 14px;
     line-height: 2.1;
-    color: #483b2b;
+    color: #4a423a;
     text-align: justify;
 }
 
@@ -241,7 +237,7 @@
     min-height: 252px;
     padding: 14px 10px 16px;
     border-radius: 10px;
-    background: #f7f0de;
+    background: #fbf7ee;
     box-shadow: 0 10px 22px rgba(80, 60, 30, 0.14);
     transition: transform 0.35s, box-shadow 0.35s;
 }
@@ -260,7 +256,7 @@
     margin: 0 auto 12px;
     border: 1px solid rgba(176, 141, 87, 0.6);
     border-radius: 50%;
-    background: #f1e8d6;
+    background: #f7f0e2;
     overflow: hidden;
     box-shadow: 0 0 0 3px rgba(250, 246, 236, 0.75);
 }
@@ -280,7 +276,7 @@
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #2b241c;
+    color: #2a2521;
 }
 
 .master-card p {
@@ -312,7 +308,7 @@
     font-size: 40px;
     font-weight: 700;
     letter-spacing: 7px;
-    color: #1d1913;
+    color: #2a2521;
 }
 
 /* 左侧一竖线一圆点，像落笔的起手 */
@@ -371,13 +367,13 @@
     font-size: 19px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: #2b241c;
+    color: #2a2521;
 }
 
 .wisdom-item p {
     font-size: 14px;
     line-height: 2.05;
-    color: #4d4235;
+    color: #4a423a;
     text-align: justify;
 }
 
@@ -502,9 +498,9 @@
     width: 40px;
     height: 40px;
     margin-top: 2px;
-    border: 1px solid #b7362f;
+    border: 1px solid #9e2b25;
     border-radius: 3px;
-    background: #b7362f;
+    background: #9e2b25;
     color: #f7efe0;
     font-size: 20px;
     line-height: 38px;
@@ -520,7 +516,7 @@
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #241f19;
+    color: #2a2521;
 }
 
 .pl-body em {

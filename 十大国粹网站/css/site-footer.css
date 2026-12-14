@@ -1,75 +1,147 @@
 @charset "utf-8";
 
 /* =========================================================
-   统一页脚 site-foot —— 与顶部深色导航条同一套视觉
-   近黑底 #16120f、米金文字、当前页朱砂块，右侧一排站内入口
+   统一页脚 site-foot —— 深褐底三栏：品牌 / 站内导航 / 关于本站
+   第一栏文字靠左、第二栏居中、第三栏靠右；整体压矮一档
    只用 float + overflow 建 BFC，不引框架、不用 grid / calc
    ========================================================= */
 
 .site-foot {
-    background: #16120f;
+    background: #2b2620;
+    color: #c8bca6;
+    padding-top: 42px;
 }
 
-/* 一条 64px 的横条：左品牌、右入口 */
-.site-foot-inner {
+/* 三栏容器，overflow 包住浮动子栏 */
+.site-foot-wrap {
     width: 1180px;
-    height: 64px;
     margin: 0 auto;
     overflow: hidden;
 }
 
-.foot-logo {
+/* 左：品牌与简介，靠左对齐 */
+.foot-brand {
     float: left;
-    line-height: 64px;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: #f2e8d6;
+    width: 36%;
+    padding-right: 48px;
+    text-align: left;
 }
 
-/* 品牌中间那一点朱砂 */
+/* 中：站内导航，整块居中 */
+.foot-nav {
+    float: left;
+    width: 28%;
+    text-align: center;
+}
+
+/* 右：关于本站，靠右对齐 */
+.foot-about {
+    float: left;
+    width: 36%;
+    padding-left: 48px;
+    text-align: right;
+}
+
+/* 栏目标题 */
+.foot-logo,
+.foot-title {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f1e7d5;
+}
+
+.foot-logo {
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
 .foot-logo span {
-    margin: 0 5px;
+    margin: 0 4px;
     color: #9e2b25;
 }
 
-.foot-menu {
-    float: right;
-    overflow: hidden;
+/* 左栏：两行简介 + 一行关键词 */
+.foot-desc {
+    width: 330px;
+    margin-bottom: 3px;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: #a2957f;
 }
 
-.foot-menu li {
-    float: left;
-}
-
-.foot-menu a {
-    display: block;
-    height: 64px;
-    padding: 0 12px;
-    line-height: 64px;
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: #d6c9b4;
-    transition: color 0.25s, background 0.25s;
-}
-
-.foot-menu a:hover {
-    color: #f7edda;
-    background: rgba(255, 255, 255, 0.06);
-}
-
-/* 当前页：和顶栏一样压一块朱砂 */
-.foot-menu a.active {
-    background: #8f2620;
-    color: #fff;
-}
-
-/* 版权条：细分隔线 + 小字居中 */
-.site-foot-copy {
-    padding: 14px 0 16px;
-    border-top: 1px solid rgba(240, 231, 214, 0.1);
+.foot-tags {
+    margin-top: 10px;
     font-size: 11.5px;
     letter-spacing: 1px;
-    color: #7c7162;
+    color: #8b7e6a;
+}
+
+/* 中栏：两列、每列六个入口，整块居中摆放 */
+.foot-nav-cols {
+    display: inline-block;
+    overflow: hidden;
+    text-align: left;
+}
+
+.foot-nav ul {
+    float: left;
+    width: 82px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.foot-nav li {
+    margin-bottom: 2px;
+}
+
+.foot-nav a {
+    display: block;
+    padding: 1px 0;
+    font-size: 12.5px;
+    line-height: 1.75;
+    letter-spacing: 2px;
+    color: #b9ab94;
+    transition: color 0.3s;
+}
+
+.foot-nav a:hover {
+    color: #f2e8d6;
+}
+
+/* 当前页：文字亮一档并加粗，不用色块，保持页脚安静 */
+.foot-nav a.active {
+    color: #f2e8d6;
+    font-weight: 700;
+}
+
+/* 右栏：关于本站，三行短句 */
+.foot-about p {
+    margin-bottom: 7px;
+    font-size: 12px;
+    line-height: 1.85;
+    letter-spacing: 0.3px;
+    color: #9c907b;
+}
+
+.foot-about p:last-child {
+    margin-bottom: 0;
+}
+
+/* 底条 */
+.site-foot-bottom {
+    margin-top: 26px;
+    padding: 16px 0 20px;
+    border-top: 1px solid rgba(240, 230, 212, 0.13);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8a7d69;
     text-align: center;
+}
+
+.site-foot-bottom span {
+    margin: 0 8px;
+    color: #6f6353;
 }
