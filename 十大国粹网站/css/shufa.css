@@ -386,7 +386,7 @@ body.page-shufa {
     filter: saturate(.92);
 }
 
-.tp-figure figcaption {
+.tp-figure .tp-cap {
     padding: 9px 6px 3px;
     text-align: center;
     font-size: 12px;
@@ -425,7 +425,7 @@ body.page-shufa {
     filter: none;
 }
 
-.page-shufa .tp-figure-ink figcaption {
+.page-shufa .tp-figure-ink .tp-cap {
     padding-top: 6px;
 }
 
@@ -703,38 +703,8 @@ body.page-shufa {
     color: #8b6b3d;
 }
 
-.sf-detail {
-    margin-top: 8px;
-}
-
-.sf-detail summary {
-    list-style: none;
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: #6b2a21;
-    cursor: pointer;
-    transition: color .25s ease;
-}
-
-.sf-detail summary::-webkit-details-marker {
-    display: none;
-}
-
-/* 伪元素做加减号 */
-.sf-detail summary::before {
-    content: "＋ ";
-    color: #8c3a2e;
-}
-
-.sf-detail[open] summary::before {
-    content: "－ ";
-}
-
-.sf-detail summary:hover {
-    color: #8c3a2e;
-}
-
-.sf-detail p {
+/* 每件法书下面那段释文 */
+.sf-text {
     margin-top: 8px;
     font-size: 12px;
     line-height: 1.85;
@@ -854,7 +824,6 @@ body.page-shufa {
     color: rgba(201, 167, 106, .12);
 }
 
-.tp-quote blockquote,
 .tp-quote > p {
     position: relative;
     z-index: 1;
@@ -869,7 +838,7 @@ body.page-shufa {
     margin-top: 28px;
 }
 
-.tp-quote cite {
+.tp-quote .tp-cite {
     display: block;
     margin-top: 8px;
     font-style: normal;
