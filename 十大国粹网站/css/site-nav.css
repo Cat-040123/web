@@ -14,6 +14,8 @@ body {
 .st-header {
     background-color: #fbf7ee;
     border-bottom: 1px solid #d9cbb2;
+    /* 这三页正文是宋体，导航要与其余页面一样用雅黑，必须单独指定 */
+    font-family: "Microsoft YaHei", sans-serif;
 }
 
 .st-inner {
@@ -129,6 +131,8 @@ body {
 }
 
 .st-nav .st-subnav a {
+    /* 下拉项必须成块：否则 38px 行高不生效、高亮底色只有文字那么宽 */
+    display: block;
     height: 38px;
     padding: 0 16px;
     line-height: 38px;
