@@ -773,32 +773,34 @@ img {
     padding-top: 42px;
 }
 
+/* 三栏横排：两端贴到版心、中间自动均分；版心比正文宽一档，左右不留大块空 */
 .site-foot-wrap {
-    width: 1180px;
+    width: 92%;
+    max-width: 1520px;
     margin: 0 auto;
-    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
+/* 左：品牌与简介，靠左对齐 */
 .foot-brand {
-    float: left;
-    width: 36%;
-    padding-right: 48px;
+    width: 300px;
     text-align: left;
 }
 
+/* 中：站内导航，标题与第一列链接同一条左端线 */
 .foot-nav {
-    float: left;
-    width: 28%;
-    text-align: center;
+    text-align: left;
 }
 
+/* 右：关于本站，标题与三行文字同样左对齐，整块贴在右侧 */
 .foot-about {
-    float: left;
-    width: 36%;
-    padding-left: 48px;
-    text-align: right;
+    width: 320px;
+    text-align: left;
 }
 
+/* 栏目标题 */
 .foot-logo,
 .foot-title {
     margin-bottom: 12px;
@@ -818,8 +820,8 @@ img {
     color: #9e2b25;
 }
 
+/* 左栏：两行简介 + 一行关键词 */
 .foot-desc {
-    width: 330px;
     margin-bottom: 3px;
     font-size: 12.5px;
     line-height: 1.9;
@@ -833,16 +835,14 @@ img {
     color: #8b7e6a;
 }
 
-/* 中栏两列入口，整块居中 */
+/* 中栏：两列、每列六个入口 */
 .foot-nav-cols {
-    display: inline-block;
     overflow: hidden;
-    text-align: left;
 }
 
 .foot-nav ul {
     float: left;
-    width: 82px;
+    width: 84px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -871,6 +871,7 @@ img {
     font-weight: 700;
 }
 
+/* 右栏：关于本站，三行短句 */
 .foot-about p {
     margin-bottom: 7px;
     font-size: 12px;
@@ -883,10 +884,11 @@ img {
     margin-bottom: 0;
 }
 
+/* 底条 */
 .site-foot-bottom {
     margin-top: 26px;
     padding: 16px 0 20px;
-    border-top: 1px solid rgba(240, 230, 212, 0.13);
+    border-top: 1px solid rgba(240, 230, 212, .13);
     font-size: 12px;
     letter-spacing: 1px;
     color: #8a7d69;

@@ -2,44 +2,42 @@
 
 /* =========================================================
    统一页脚 site-foot —— 深褐底三栏：品牌 / 站内导航 / 关于本站
-   第一栏文字靠左、第二栏居中、第三栏靠右；整体压矮一档
-   只用 float + overflow 建 BFC，不引框架、不用 grid / calc
+   三栏标题与各自正文左端对齐；整块用 flex 均分，两侧不留大块空白
+   不引框架、不用 grid / calc，断点靠百分比 + max-width 自适应
    ========================================================= */
 
+/* ---------- 15. 页脚（深色三栏） ---------- */
 .site-foot {
-    background: #2b2620;
+    background-color: #2b2620;
     color: #c8bca6;
     padding-top: 42px;
 }
 
-/* 三栏容器，overflow 包住浮动子栏 */
+/* 三栏横排：两端贴到版心、中间自动均分；版心比正文宽一档，左右不留大块空 */
 .site-foot-wrap {
-    width: 1180px;
+    width: 92%;
+    max-width: 1520px;
     margin: 0 auto;
-    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
 /* 左：品牌与简介，靠左对齐 */
 .foot-brand {
-    float: left;
-    width: 36%;
-    padding-right: 48px;
+    width: 300px;
     text-align: left;
 }
 
-/* 中：站内导航，整块居中 */
+/* 中：站内导航，标题与第一列链接同一条左端线 */
 .foot-nav {
-    float: left;
-    width: 28%;
-    text-align: center;
+    text-align: left;
 }
 
-/* 右：关于本站，靠右对齐 */
+/* 右：关于本站，标题与三行文字同样左对齐，整块贴在右侧 */
 .foot-about {
-    float: left;
-    width: 36%;
-    padding-left: 48px;
-    text-align: right;
+    width: 320px;
+    text-align: left;
 }
 
 /* 栏目标题 */
@@ -64,7 +62,6 @@
 
 /* 左栏：两行简介 + 一行关键词 */
 .foot-desc {
-    width: 330px;
     margin-bottom: 3px;
     font-size: 12.5px;
     line-height: 1.9;
@@ -78,16 +75,14 @@
     color: #8b7e6a;
 }
 
-/* 中栏：两列、每列六个入口，整块居中摆放 */
+/* 中栏：两列、每列六个入口 */
 .foot-nav-cols {
-    display: inline-block;
     overflow: hidden;
-    text-align: left;
 }
 
 .foot-nav ul {
     float: left;
-    width: 82px;
+    width: 84px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -104,14 +99,13 @@
     line-height: 1.75;
     letter-spacing: 2px;
     color: #b9ab94;
-    transition: color 0.3s;
+    transition: color .3s ease;
 }
 
 .foot-nav a:hover {
     color: #f2e8d6;
 }
 
-/* 当前页：文字亮一档并加粗，不用色块，保持页脚安静 */
 .foot-nav a.active {
     color: #f2e8d6;
     font-weight: 700;
@@ -134,7 +128,7 @@
 .site-foot-bottom {
     margin-top: 26px;
     padding: 16px 0 20px;
-    border-top: 1px solid rgba(240, 230, 212, 0.13);
+    border-top: 1px solid rgba(240, 230, 212, .13);
     font-size: 12px;
     letter-spacing: 1px;
     color: #8a7d69;
