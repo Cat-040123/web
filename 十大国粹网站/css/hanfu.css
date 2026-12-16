@@ -1,7 +1,9 @@
 @charset "utf-8";
+
 /* =============================================================
-   08 汉服专题页 · 专属样式（只用已学知识版）
-   1. 头部
+   08 汉服专题页 · 专属样式（hanfu.css）
+   只有对应页面引用；公共底版在 common.css + hall.css，本文件只写本页版式
+   1. 头部（篆印）
    2. 汉服起源（八朝时间轴）
    3. 朱红段落：款式 + 纹样
    4. 汉服礼仪与当代复兴
@@ -143,7 +145,7 @@
 /* 红纸当底图铺满整段，四角再压一圈暗影 */
 .band-red {
     background-color: #a63d37;
-    background-image: url("../images/hall/paper-red.jpg");
+    background-image: url("../images/hall/hanfu/paper-red.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;

@@ -1,12 +1,15 @@
 @charset "utf-8";
+
 /* =============================================================
-   十大国粹数字展厅 · 公共样式（只用已学知识版）
-   1. 基础重置与版心
-   2. 导航栏（fixed 固定顶栏，浅色 / 深色两套）
+   华夏十粹数字展厅 · 公共样式（hall.css）
+   瓷器 / 汉服 / 围棋 三页共用（其余页面不引用本文件）
+   1. 基础重置与版心 1180
+   2. 导航栏（旧固定顶栏，深色版也在里面）
    3. 通用板块、标题、装饰线
    4. 页脚、返回顶部、图片灯箱
    5. 叙述文字 / 引语 / 年表 / 要点清单
-
+   6. 展厅顶栏静态化（.st- 类名）与水平位置校正
+   7. 与 common.css 的差异覆盖
    约定：
    · 版心固定 1180px，不做媒体查询（只按 PC 版心排版）
    · 列布局 = 百分比宽度 + float:left，父级 overflow:hidden 清浮动
@@ -415,4 +418,185 @@ body {
     line-height: 2.05;
     color: #4a4138;
     text-align: justify;
+}
+
+/* ---------- 6. 展厅顶栏补丁：静态头与水平位置校正 ---------- */
+/* 原固定导航要的 59px 顶部留白，这里改成静态头，留白归零 */
+body {
+    padding-top: 0;
+}
+
+.st-header {
+    background-color: #fbf7ee;
+    border-bottom: 1px solid #d9cbb2;
+    /* 这三页正文是宋体，导航要与其余页面一样用雅黑，必须单独指定 */
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+.st-inner {
+    padding: 18px 0 0;
+    overflow: visible;
+}
+
+.st-inner::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.st-brand {
+    float: left;
+    padding-bottom: 16px;
+}
+
+.st-brand a {
+    display: block;
+}
+
+.st-seal {
+    float: left;
+    width: 46px;
+    height: 46px;
+    margin-right: 12px;
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    font-family: "KaiTi";
+    font-size: 26px;
+    line-height: 46px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.st-name {
+    display: block;
+    font-family: "STZhongsong", "SimSun", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2a2521;
+    line-height: 1.3;
+}
+
+.st-sub {
+    display: block;
+    font-size: 12px;
+    color: #8b6b3d;
+    line-height: 1.4;
+}
+
+.st-nav {
+    float: right;
+    margin-top: 6px;
+    list-style: none;
+}
+
+.st-nav li {
+    float: left;
+}
+
+.st-nav > li > a {
+    display: block;
+    height: 44px;
+    padding: 0 20px;
+    line-height: 44px;
+    font-size: 15px;
+    color: #3a3530;
+    border-left: 1px solid #e6dcc8;
+}
+
+.st-nav > li > a:hover {
+    background-color: #9e2b25;
+    color: #fbf7ee;
+    text-decoration: none;
+}
+
+.st-nav li.has-sub {
+    position: relative;
+}
+
+/* 下拉三角，和其余页面的 .sanjiao 一样大 */
+.sanjiao {
+    font-size: 12px;
+}
+
+.st-nav li.has-sub:hover > a {
+    background-color: #9e2b25;
+    color: #fbf7ee;
+}
+
+.st-nav .st-subnav {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 44px;
+    width: 168px;
+    list-style: none;
+    background-color: #fbf7ee;
+    border: 1px solid #d9cbb2;
+    box-shadow: 0 8px 18px rgba(42, 37, 33, .18);
+    z-index: 30;
+}
+
+.st-nav li.has-sub:hover .st-subnav {
+    display: block;
+}
+
+.st-nav .st-subnav li {
+    float: none;
+    width: 100%;
+}
+
+.st-nav .st-subnav a {
+    /* 下拉项必须成块：否则 38px 行高不生效、高亮底色只有文字那么宽 */
+    display: block;
+    height: 38px;
+    padding: 0 16px;
+    line-height: 38px;
+    font-size: 14px;
+    color: #3a3530;
+    border-top: 1px solid #ece2cd;
+}
+
+.st-nav .st-subnav li.first a {
+    border-top: 0;
+}
+
+.st-nav .st-subnav a:hover {
+    background-color: #f0e3cb;
+    color: #9e2b25;
+    text-decoration: none;
+}
+
+.st-nav .st-subnav a.active {
+    background-color: #f0e3cb;
+    color: #9e2b25;
+    font-weight: 700;
+}
+
+/* ---------- 导航水平位置校正 ----------
+   这三页正文版心 1180px，其余页面 1200px，
+   照搬会让导航整体左移 10px；这里把页头内层放宽到 1200，
+   左侧补 10px，品牌仍与正文左边缘对齐，右侧导航与其余页面齐平 */
+.st-header .st-inner {
+    width: 1200px;
+    padding-left: 10px;
+}
+
+/* ---------- 7. 与 common.css 的差异覆盖 ----------
+   这三页也引 common.css（全站公共部分），但有三处全站默认值不合展厅版式，
+   这里逐条改回原值；写在文件末尾，靠“后出现的规则生效”压过公共值，
+   所以只影响引用 hall.css 的这三页，其余页面不受影响 */
+body {
+    /* 展厅正文用浏览器默认字号，common.css 的 15px 只给普通页 */
+    font-size: 16px;
+}
+
+.section {
+    /* 展厅板块之间靠 padding 撑开，不要 common.css 的 46px 下外边距 */
+    margin-bottom: 0;
+}
+
+a:hover {
+    /* 展厅链接悬停不改色，各组件自己的 hover 会盖过这一条 */
+    color: inherit;
+    text-decoration: none;
 }

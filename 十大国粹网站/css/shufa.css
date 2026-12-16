@@ -1,8 +1,9 @@
 @charset "utf-8";
 
 /* ==========================================================================
-   书法专题页 · shufa.css
-   一个页面只用一个文件：原来 topic.css 里本页用到的那部分 + hall-shufa.css 全部合并。
+   书法专题页 · 书法专属样式
+   只有 shufa.html 引用：公共部分在 common.css，本文件只写书法页独有的版式
+   （原来 topic.css 里本页用到的那部分单独拎出来，本页不再依赖 topic.css）
    写法只用课上学的：选择器、盒模型、float、display:flex、relative/absolute/fixed、
    transition / transform。不用 CSS 变量、不用 Grid、不用渐变、不用关键帧动画、
    不用媒体查询，颜色和尺寸都直接写数值。
@@ -68,7 +69,7 @@ body.page-shufa {
 }
 
 .shufa-hero-bg {
-    background-image: url("../images/shufa.jpg");
+    background-image: url("../images/shufa/shufa.jpg");
 }
 
 /* 压暗一层的蒙版：原来用渐变，这里改成一层半透明纯色 */

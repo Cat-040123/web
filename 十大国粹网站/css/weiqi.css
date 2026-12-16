@@ -1,7 +1,9 @@
 @charset "utf-8";
+
 /* =============================================================
-   09 围棋专题页 · 专属样式（只用已学知识版）
-   1. 头部：标题 + 术语卡片
+   09 围棋专题页 · 专属样式（weiqi.css）
+   只有对应页面引用；公共底版在 common.css + hall.css，本文件只写本页版式
+   1. 头部：标题 + 术语卡片（棋盘暗纹）
    2. 牛皮纸段落：围棋起源 / 四位名家
    3. 棋理智慧
    4. 棋手谱（中线左右交替）
@@ -13,7 +15,7 @@
     position: relative;
     padding: 42px 0 52px;
     background-color: rgba(247, 242, 230, 0.72);
-    background-image: url("../images/hall/tile-grid-42.png");
+    background-image: url("../images/hall/weiqi/tile-grid-42.png");
 }
 
 /* 左右两栏都浮动，wrap 用 overflow 建立 BFC 包住它们 */
@@ -146,7 +148,7 @@
 /* ---------- 2. 牛皮纸段落 ---------- */
 .band-kraft {
     background-color: #c8b18d;
-    background-image: url("../images/hall/paper-kraft.jpg");
+    background-image: url("../images/hall/weiqi/paper-kraft.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -294,7 +296,7 @@
 .wq-wisdom {
     padding: 62px 0 72px;
     background-color: rgba(247, 243, 232, 0.7);
-    background-image: url("../images/hall/tile-grid-42.png");
+    background-image: url("../images/hall/weiqi/tile-grid-42.png");
 }
 
 .wq-wisdom .wrap {

@@ -100,15 +100,15 @@ body.topic-body {
 }
 
 .tcm-hero-bg {
-    background-image: url("../images/zhongyi.jpg");
+    background-image: url("../images/zhongyi/zhongyi.jpg");
 }
 
 .tea-hero-bg {
-    background-image: url("../images/chadao.jpg");
+    background-image: url("../images/chadao/chadao.jpg");
 }
 
 .jingju-hero-bg {
-    background-image: url("../images/jingju.jpg");
+    background-image: url("../images/jingju/jingju.jpg");
 }
 
 .tp-hero::after {
